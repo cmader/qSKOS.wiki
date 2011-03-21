@@ -5,20 +5,16 @@ This document deals with the question whether or not it is useful to measure the
 
 = Motivation =
 1. what is the problem?
-
 * numerous vocabularies available on the web: which one to (re)use?
 * developing new vocabularies: how to build most usable, reusable vocabs?
 * managing entity needed for vocab development. complicated process. collaborative vocab editing: more rapid development, wiki-style. no managing entity, contributors have vocab responsibility 
 
 2. why is it a problem
-
 * increase linkage of data, avoid "islands"
 * more "good" vocabs: no linked data gravity center like dbpedia
 
 = Methodology =
-
 3. what do yo want to do to solve this problem
-
 * create a list of quality/usability criteria
 * apply these criteria on SKOS vocabularies, publish results
 
@@ -37,7 +33,6 @@ The criteria defined in the following sections should be applicable to any SKOS 
 
 == Graph-based Properties ==
 Given the fact that RDF data inherently forms a graph structure (simply speaking, resources are the nodes and links are directed edges), we could concentrate on a subgraph when assessing the quality of SKOS vocabularies. This subgraph is defined as follows:
-
 * Nodes are resources whose rdf:type is defined in the SKOS reference as owl:Class.
 * A directed edge between two nodes exists, if the vocabulary contains a statement where each of the nodes constitutes either subject or object and the predicate is defined in the SKOS reference as owl:ObjectProperty.
 * Optionally (e.g., as a second step in the analyzing process) also include ontology alignment properties like owl:sameAs.
@@ -47,13 +42,8 @@ This subgraph allows us to apply graph-analysis techniques. The following sectio
 === Relative number of loose concepts ===
 ==== Description ====
 A loose concept is a concept whose representing vertex has degree 0, taking into account both incoming and outgoing edges. It is thus not connected to any other resource, lacking valuable context information. A controlled vocabulary that contains many loose concepts is less usable for search and retrieval use cases, because, for example, no query expansion can be performed on search terms to find documents with similar content (e.g., containing synonyms of the search terms). However, loose concepts might be aligned with non SKOS-typed resources, giving a hint on the resource's meaning and are a starting point for further information on the resource.
-
 ==== Example ====
-Press contacts information dataset from the University of Southampton 
-http://data.southampton.ac.uk/dataset/pressinfo.html
-
-Methodology: SPARQL query on http://lod.openlinksw.com to list all skos:concepts with fewest properties.
-
+Press contacts information dataset from the University of Southampton http://data.southampton.ac.uk/dataset/pressinfo.html
 ==== Preliminary ideas on computation ====
 Ratio of nodes with degree 0 in the graph and total number of nodes.
 
