@@ -1,4 +1,4 @@
-= Introduction =
+= 1. Introduction =
 Controlled vocabularies are a wide-used tool (e.g., in libraries or as taxonomies in scientific research) to structure and organize information. Thesauri, for example, define standard terms and the relations among them in a specific domain. Their value lies in providing a model of an area of knowledge that can be used, e.g., to index documents for information retrieval. Several standards exist for expressing controlled vocabularies but with the wide adoption of the Linked Data concept, the Web-based SKOS data model has become the choice of many contributors who want to integrate their controlled vocabularies into an interconnected Web of Data.
 
 This document deals with the question whether or not it is useful to measure the quality of SKOS vocabularies and, most important, how this could be achieved. A set of criteria is proposed which can be used to identify quality issues and, in a future document, might lead to the development of a computable metrics that can indicate the quality of controlled vocabularies on the Web.
