@@ -4,12 +4,11 @@ Controlled vocabularies are a wide-used tool (e.g., in libraries or as taxonomie
 This document deals with the question whether or not it is useful to measure the quality of SKOS vocabularies and, most important, how this could be achieved. A set of criteria is proposed which can be used to identify quality issues and, in a future document, might lead to the development of a computable metrics that can indicate the quality of controlled vocabularies on the Web.
 
 = Motivation =
-1. what is the problem?
-Lots of different SKOS vocabularies have been published on the Web and it gets increasingly difficult to find the "right one" to adopt or reuse. Development of vocabularies can be a complex process, often relying on experts in various domains, taking into account specific use cases, user groups and different views of the world. 
+Lots of different SKOS vocabularies have been published on the Web and it gets increasingly difficult to find the "right one" to adopt or reuse. Development of vocabularies can be a complex process, often relying on experts in various domains, taking into account specific use cases, user groups and different views of the world. Furthermore, different thesauri are managed by unequally skilled thesaurus managers, rely on a consortium or are created collaboratively in a wiki-style. This leads to a situation that many vocabularies of different "quality" are available.
 
-* numerous vocabularies available on the web: which one to (re)use?
-* developing new vocabularies: how to build most usable, reusable vocabs?
-* managing entity needed for vocab development. complicated process. collaborative vocab editing: more rapid development, wiki-style. no managing entity, contributors have vocab responsibility 
+Linked Open Data (LOD) per definition relies on connecting datasets (from different domains) to each other. Controlled vocabularies that are shared between organizations are important tools to structure information and crucial for inter-domain queries. Datasets that are not linked to the rest of the LOD cloud form "islands" and do not support aforementioned queries. When looking at the LOD cloud 
+
+But when is a controlled vocabulary adopted by more than one organization, what are the criteria? When publishing data to the LOD cloud, you might want to link your information to the "best" resources out there, so when concentrating on controlled vocabularies, some means to measure the "quality" of vocabularies would be needed. 
 
 2. why is it a problem
 * increase linkage of data, avoid "islands"
@@ -17,7 +16,8 @@ Lots of different SKOS vocabularies have been published on the Web and it gets i
 
 = Methodology =
 3. what do yo want to do to solve this problem
-Thus it seems reasonable to define a number of criteria that can be automatically measured and give a clue if a vocabulary is suitable for a specific need.
+Thus it seems reasonable to define a number of criteria that can be automatically measured and give a clue if a vocabulary is suitable for a specific need. existing ontology qual assessment
+This document tries to find criteria that can be used to measure and rank vocabularies according to their quality and thus can help to identify suitable resources that serve as link targets.
 
 * create a list of quality/usability criteria
 * apply these criteria on SKOS vocabularies, publish results
@@ -30,7 +30,6 @@ Thus it seems reasonable to define a number of criteria that can be automaticall
 * collect ideas
 * get community feedback
 
-Controlled vocabularies that are shared between organizations are important tools to structure information and crucial for inter-domain queries. But when is a controlled vocabulary adopted by more than one organization, what are the criteria? When publishing data to the LOD cloud, you might want to link your information to the "best" resources out there, so when concentrating on controlled vocabularies, some means to measure the "quality" of vocabularies would be needed. This document tries to find criteria that can be used to measure and rank vocabularies according to their quality and thus can help to identify suitable resources that serve as link targets.
 
 = Quality Criteria =
 The criteria defined in the following sections should be applicable to any SKOS vocabulary. Some of the criteria are taken from already existing research (see section "Related Work"). Others reflect my thoughts when investigating real-world thesauri (see section "Reviewed Thesauri").
