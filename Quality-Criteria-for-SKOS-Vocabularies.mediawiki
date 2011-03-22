@@ -39,7 +39,7 @@ A loose concept is a concept whose representing vertex has degree 0, taking into
 ==== Example ====
 Press contacts information dataset from the University of Southampton http://data.southampton.ac.uk/dataset/pressinfo.html
 ==== Preliminary ideas on computation ====
-Ratio of nodes with degree 0 in the graph and total number of nodes.
+Compute the ratio of nodes with degree 0 in the graph to the total number of nodes.
 === Relative number of poorly connected concepts ===
 ==== Description ====
 Poorly connected concepts are lacking information whether or how they relate to other SKOS vocabularies. Whilst being more precise on the meaning of a concept, these vocabularies still don't provide enough information to support, e.g., search and retrieval tasks (see section on "loose concepts"). Especially broader and narrower relations are missing in poorly connected concepts as well as matching properties. Vocabularies containing many poorly vocabularies are less specific and it depends on the subject and intended use of the thesaurus if imposing a hierarchical order on the concepts makes sense at all.
@@ -58,7 +58,7 @@ Graph libraries like igraph (http://igraph.sourceforge.net/) can be used to iden
 ==== Description ====
 Although perfectly consistent with the SKOS data model, cyclic relations may reveal a logical problem in the thesaurus. Consider the following example encountered in a thesaurus "in-the-wild": "decision" -> "problem resolution" -> "problem" (-> "decision": here the cycle is closed). The concepts are connected using skos:broader (indicated with "->"). Due to the fact that a thesaurus is in many cases a product of consensus between the contributors (or just the decision of one dedicated thesaurus manager), it will be almost impossible to automatically resolve the cycle (i.e. deleting an edge).
 ==== Example ====
-dbpedia categories: http://dbpedia.org/resource/Category:Wikipedians_in_West_Virginia is related broader to itself. http://dbpedia.org/resource/Category:Republic_of_Macedonia broader	http://dbpedia.org/resource/Category:Macedonia broader	http://dbpedia.org/resource/Category:Geography_of_the_Republic_of_Macedonia
+dbpedia categories: http://dbpedia.org/resource/Category:Wikipedians_in_West_Virginia is related broader to itself. http://dbpedia.org/resource/Category:Republic_of_Macedonia broader http://dbpedia.org/resource/Category:Macedonia broader http://dbpedia.org/resource/Category:Geography_of_the_Republic_of_Macedonia
 furthermore: http://dbpedia.org/resource/Category:Graphics_software broader http://dbpedia.org/resource/Category:Application_software and vice versa
 ==== Preliminary ideas on computation ====
 Running a graph algorithm that finds all elementary cycles (Johnson, see related work) on the SKOS subgraph.
@@ -101,10 +101,10 @@ The SKOS "standard" defines a number of properties useful for documenting the me
 ==== Example ====
 Library of Congress Thesaurus for Graphic Materials offers a high coverage of documentation properties
 ==== Preliminary ideas on computation ====
-Compute average dovumentation property coverage of the defined/referenced SKOS concepts.
+Compute average documentation property coverage of the defined/referenced SKOS concepts.
 === Historical Properties usage ===
 ==== Description ====
-According to appendix D of the skos reference, the following properties have been removed from the current SKOS vocabulary version:
+According to appendix D of the SKOS reference, the following properties have been removed from the current SKOS vocabulary version:
 *skos:symbol
 *skos:prefSymbol
 *skos:altSymbol
