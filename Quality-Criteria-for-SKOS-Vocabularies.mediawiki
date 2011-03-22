@@ -10,22 +10,17 @@ Linked Open Data (LOD) per definition relies on connecting datasets (from differ
 
 But when is a controlled vocabulary adopted by more than one organization, what are the criteria? When publishing data to the LOD cloud, you might want to link your information to the "best" resources out there, so when concentrating on controlled vocabularies, some means to measure the "quality" of vocabularies would be needed. 
 = Methodology =
-3. what do yo want to do to solve this problem
-Thus it seems reasonable to define a number of criteria that can be automatically measured and give a clue if a vocabulary is suitable for a specific need. existing ontology qual assessment
-This document tries to find criteria that can be used to measure and rank vocabularies according to their quality and thus can help to identify suitable resources that serve as link targets.
+In order to address the problems outlined above, it seems reasonable to define a number of criteria that can be automatically measured and give a clue if a vocabulary is suitable for a specific need. This document tries to find criteria that can be used to measure and rank vocabularies according to their quality and thus can help to identify suitable resources that serve as link targets.
 
-* create a list of quality/usability criteria
-* apply these criteria on SKOS vocabularies, publish results
+We propose a list of quality criteria for SKOS vocabularies, as far as possible accompanied by examples encountered in-the-wild (by querying provided SPARQL endpoints).
 
 3a. why is thesaurus quality important?
 * supports vocab reuse
 * better results in search/retrieval scenarios
 
-4. what is the purpose of this wiki page in this context
-* collect ideas
-* get community feedback
-
-
+The purpose of this wiki page in this context is to
+* collect ideas how SKOS vocabulary quality criteria could look like
+* get community feedback on the so far collected criteria
 = Quality Criteria =
 The criteria defined in the following sections should be applicable to any SKOS vocabulary. Some of the criteria are taken from already existing research (see section "Related Work"). Others reflect my thoughts when investigating real-world thesauri (see section "Reviewed Thesauri").
 
