@@ -5,6 +5,8 @@ This document deals with the question whether or not it is useful to measure the
 
 = Motivation =
 1. what is the problem?
+Lots of different SKOS vocabularies have been published on the Web and it gets increasingly difficult to find the "right one" to adopt or reuse. Development of vocabularies can be a complex process, often relying on experts in various domains, taking into account specific use cases, user groups and different views of the world. 
+
 * numerous vocabularies available on the web: which one to (re)use?
 * developing new vocabularies: how to build most usable, reusable vocabs?
 * managing entity needed for vocab development. complicated process. collaborative vocab editing: more rapid development, wiki-style. no managing entity, contributors have vocab responsibility 
@@ -15,6 +17,8 @@ This document deals with the question whether or not it is useful to measure the
 
 = Methodology =
 3. what do yo want to do to solve this problem
+Thus it seems reasonable to define a number of criteria that can be automatically measured and give a clue if a vocabulary is suitable for a specific need.
+
 * create a list of quality/usability criteria
 * apply these criteria on SKOS vocabularies, publish results
 
