@@ -14,9 +14,11 @@ In order to address the problems outlined above, it seems reasonable to define a
 
 We propose a list of quality criteria for SKOS vocabularies, as far as possible accompanied by examples encountered in-the-wild (by querying provided SPARQL endpoints).
 
-3a. why is thesaurus quality important?
-* supports vocab reuse
-* better results in search/retrieval scenarios
+Thesaurus quality assessment is important
+* for the vocabulary creator(s) to detect mistakes/areas of disagreement
+* for contributors to the LOD cloud to find suitable vocabularies
+* to increase Linked Data cohesion
+* to achieve better results in search/retrieval scenarios
 
 The purpose of this wiki page in this context is to
 * collect ideas how SKOS vocabulary quality criteria could look like
