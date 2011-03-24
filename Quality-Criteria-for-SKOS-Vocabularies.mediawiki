@@ -180,7 +180,8 @@ To identify concepts that are not used, or used very infrequently, it seems feas
 A way to gather knowledge about concept usage could be to query the SPARQL endpoints of
 * http://lod.openlinksw.com/ (http://lod.openlinksw.com/sparql)
 * Sindice (http://sparql.sindice.com/sparql)
-Another idea might be to utilize dataset ranking algorithms (see, for example, [http://sw-app.org/pub/ldow09-ding.pdf DING! Dataset Ranking using Formal Descriptions] and related work). Just as the [http://ilpubs.stanford.edu:8090/422/ PageRank algorithm] is used to assign a weight to "traditional" web pages, adaptions to this algorithms have been proposed to meet the needs of a semantic web (see papers about the swoogle search engine). It has yet to be reviewed, if "resource ranking" algorithms can be used to gather knowledge about the "importance" (utilization) of a concept in a thesaurus.
+
+Another idea might be to utilize dataset ranking algorithms which is discussed in [Delbru2010, Toupikov2009]. Just as the PageRank [Page1999] is used to assign a weight to "traditional" web pages, adaptions to this algorithms have been proposed to meet the needs of a semantic web. It has yet to be reviewed, if "resource ranking" algorithms can be used to gather knowledge about the "importance" (utilization) of a concept in a thesaurus.
 
 = Thesaurus Dataset =
 Most of the criteria defined in the previous section were inspired by investigating the LVAk thesaurus, a controlled vocabulary in development by the Austrian Armed Forces. It is used to manually index documents, so terms found in the documents might not appear in the thesaurus and vice versa. Issues found in the LVAk thesaurus where mostly strucutral in nature, e.g., loose concepts, unconnected components and circular relations.
@@ -191,13 +192,16 @@ The following is a summary of datasets that are used as examples in the criteria
 * The dmGeo vocabulary from the dismarc project (http://www.dismarc.org/)
 * NSDL Registry Agents Vocabulary (http://metadataregistry.org/vocabulary/show/id/15.rdf)
 * Library of Congress (LOC) Thesaurus for Graphic Materials (http://id.loc.gov/vocabulary/graphicMaterials.html)
+* LOC MARC List for Countries (http://id.loc.gov/vocabulary/countries.html)
 * Microtesauro en Prevención y atención de emergencias de Bogotá (http://vocabularyserver.com/emergencias/)
 * Arbeitsstelle für Provenienzrecherche-forschung (http://www.afp-ifm-thesaurus.net/PoolParty/wiki?project=urn:uuid:1D75D6DA-8AF6-0001-10F1-127D1B40A620)
 * Geospecies Knowledge Base (http://lod.geospecies.org/kingdoms/Af.xhtml)
-* LOC MARC List for Countries (http://id.loc.gov/vocabulary/countries.html)
 
 = Related Work =
 Lots of work has already been performed in the domain of data quality, but there seems to be hardly any work dealing explicitly with the quality of thesauri.
 * This page is thematically related to the work of Annika Flemming, who published [http://sourceforge.net/apps/mediawiki/trdf/index.php?title=Quality_Criteria_for_Linked_Data_sources Quality Criteria for Linked Data sources]. Please also see the [http://lists.w3.org/Archives/Public/public-lod/2010Dec/0089.html original thread] on the LOD mailing list.
 * Soergel, Thesauri in Digital Libraries, JCDL 2003
-* Donald B. Johnson: Finding All the Elementary Circuits of a Directed Graph. SIAM Journal on Computing. Volumne 4, Nr. 1 (1975), pp. 77-84
+* Donald B. Johnson, Finding All the Elementary Circuits of a Directed Graph. SIAM Journal on Computing. Volumne 4, Nr. 1 (1975), pp. 77-84
+* Delbru et. al., Hierarchical Link Analysis for Ranking Web Data, ESWC 2010
+* Toupikov et. al., DING! Dataset Ranking using Formal Descriptions, LDOW 2009
+* Page et. al., The PageRank Citation Ranking: Bringing Order to the Web., Stanford InfoLab 1999
