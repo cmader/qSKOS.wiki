@@ -1,8 +1,7 @@
 = Introduction =
+Controlled vocabularies are a wide-used tool (e.g., in libraries or as taxonomies in scientific research) to structure and organize information. Thesauri, for example, define standard terms and the relations among them in a specific domain. Their value lies in providing a model of an area of knowledge that can be used, e.g., to index documents for information retrieval. Several standards exist for expressing controlled vocabularies but with the wide adoption of the Linked Data concept, the Web-based SKOS data model has become the choice of many contributors who want to integrate their controlled vocabularies into an interconnected Web of Data.
 
-Controlled vocabularies are a widely-used tool (e.g., in libraries or as taxonomies in scientific research) to structure and organize information. Thesauri, for example, define standard terms and the relations among them in a specific domain. Their value lies in providing a model of an area of knowledge that can be used, e.g., to index documents for information retrieval. Several standards exist for expressing controlled vocabularies but with the wide adoption of the Linked Data principles, the Web-based SKOS data model has become the choice of many organizations that want to integrate their controlled vocabularies into an interconnected Web of Data.
-
-We are investigating whether or not it is possible and useful to measure the quality of SKOS vocabularies and, most importantly, how this could be achieved. We propose a set of quality criteria that might lead to the development of computable metrics that indicate the quality of controlled vocabularies on the Web. Given the growing number of SKOS vocabularies, we believe that such metrics could complement the intellectual quality assessment process domain experts must pass through when choosing vocabularies from the Web.
+This document deals with the question whether or not it is useful to measure the quality of SKOS vocabularies and, most important, how this could be achieved. A set of criteria is proposed which can be used to identify quality issues and, in a future document, might lead to the development of a computable metrics that can indicate the quality of controlled vocabularies on the Web.
 
 = Motivation =
 Lots of different SKOS vocabularies have been published on the Web and it gets increasingly difficult to find the "right one" to adopt or reuse. Development of vocabularies can be a complex process, often relying on experts in various domains, taking into account specific use cases, targeted user groups and different views of the world. Furthermore, different thesauri are managed by unequally skilled thesaurus managers, rely on a consortium or are created collaboratively in a wiki-style. This leads to a situation that many vocabularies of different "quality" are available.
@@ -34,6 +33,7 @@ Given the fact that RDF data inherently forms a graph structure (simply speaking
 * Optionally (e.g., as a second step in the analyzing process) also include ontology alignment properties like owl:sameAs.
 
 This subgraph allows us to apply graph-analysis techniques. The following sections give an overview of criteria identified so far that might indicate a quality issue.
+
 === Relative number of loose concepts ===
 ==== Description ====
 A loose concept is a concept whose representing vertex has degree 0, taking into account both incoming and outgoing edges. It is thus not connected to any other resource, lacking valuable context information. A controlled vocabulary that contains many loose concepts is less usable for search and retrieval use cases, because, for example, no query expansion can be performed on search terms to find documents with similar content (e.g., containing synonyms of the search terms). However, loose concepts might be aligned with non SKOS-typed resources, giving a hint on the resource's meaning and are a starting point for further information on the resource.
@@ -41,6 +41,7 @@ A loose concept is a concept whose representing vertex has degree 0, taking into
 Press contacts information dataset from the University of Southampton http://data.southampton.ac.uk/dataset/pressinfo.html
 ==== Preliminary ideas on computation ====
 Compute the ratio of nodes with degree 0 in the graph to the total number of nodes.
+
 === Relative number of poorly connected concepts ===
 ==== Description ====
 Poorly connected concepts are lacking information whether or how they relate to other SKOS vocabularies. Whilst being more precise on the meaning of a concept, these vocabularies still don't provide enough information to support, e.g., search and retrieval tasks (see section on "loose concepts"). Especially broader and narrower relations are missing in poorly connected concepts as well as matching properties. Vocabularies containing many poorly vocabularies are less specific and it depends on the subject and intended use of the thesaurus if imposing a hierarchical order on the concepts makes sense at all.
@@ -48,6 +49,7 @@ Poorly connected concepts are lacking information whether or how they relate to 
 The New York Times people vocabulary, downloadable at http://data.nytimes.com/ only defines the SKOS properties (preflabel, inscheme, definition in some cases).
 ==== Preliminary ideas on computation ====
 Define what skos properties are essential for a note in order not to be a poorly connected node. Identify those nodes in the graph that are lacking these properties and compute the ratio to the total number of nodes.
+
 === Giant and weakly connected Components ===
 ==== Description ====
 Checking the connectivity of the graph, it is possible to identify all weakly connected components. These datasets form "islands" in the Thesaurus and might be caused by incomplete data acquisition, "forgotten" test data, outdated terms and the like.
@@ -55,6 +57,7 @@ Checking the connectivity of the graph, it is possible to identify all weakly co
 The dmGeo vocabulary consists of 5 weakly connected components.
 ==== Preliminary ideas on computation ====
 Graph libraries like igraph (http://igraph.sourceforge.net/) can be used to identify the number of weakly connected components.
+
 === Cyclic Relations ===
 ==== Description ====
 Although perfectly consistent with the SKOS data model, cyclic relations may reveal a logical problem in the thesaurus. Consider the following example encountered in a thesaurus "in-the-wild": "decision" -> "problem resolution" -> "problem" (-> "decision": here the cycle is closed). The concepts are connected using skos:broader (indicated with "->"). Due to the fact that a thesaurus is in many cases a product of consensus between the contributors (or just the decision of one dedicated thesaurus manager), it will be almost impossible to automatically resolve the cycle (i.e. deleting an edge).
@@ -63,6 +66,7 @@ dbpedia categories: http://dbpedia.org/resource/Category:Wikipedians_in_West_Vir
 furthermore: http://dbpedia.org/resource/Category:Graphics_software broader http://dbpedia.org/resource/Category:Application_software and vice versa
 ==== Preliminary ideas on computation ====
 Running a graph algorithm that finds all elementary cycles (Johnson, see related work) on the SKOS subgraph.
+
 === Multiple Relations ===
 ==== Description ====
 Suppose the triples stating "A skos:broader B" and "A skos:narrower B". These are also valid statements concerning the SKOS data model, but it doesn't provide valuable information and intuitively suggests an inconsistency. Another occurence of multiple relations are simple redundancies, like "A skos:broader B" and "B skos:narrower A".
@@ -70,6 +74,7 @@ Suppose the triples stating "A skos:broader B" and "A skos:narrower B". These ar
 University of Southampton: http://id.southampton.ac.uk/JACS/L3.11 broader http://id.southampton.ac.uk/JACS/L1.02, http://id.southampton.ac.uk/JACS/L1.02 narrower http://id.southampton.ac.uk/JACS/L3.11
 ==== Preliminary ideas on computation ====
 First, pairs of SKOS relations that could lead to such intuitive inconsistencies have to be identified. Every appearance of such a pair in the instance data counts as one faulty relation. The ratio of the total number of connections to the faulty connection could be used to rank this criterion.
+
 == Linkage issues ==
 === Degree of external links ===
 ==== Description ====
@@ -78,6 +83,7 @@ Links between SKOS resources can be defined either within one and the same vocab
 * act as some kind of bridge, connecting previously unconnected (unrelated) domains
 * provide information on the context of a term, serving a documentation purpose
 * prevent duplication of information
+
 === External link validity ===
 ==== Description ====
 Checking external links against two criteria could give some insights on the quality:
@@ -88,6 +94,7 @@ Invalid external links dramatically reduce the vocabulary's usefulness for searc
 New York Times People Vocabulary: Response 404 when dereferencing http://data.nytimes.com/elements/manual
 ==== Preliminary ideas on computation ====
 Write a script that dereferences all URIs in the serialized RDF; compute ratio of dereferencable URIs to non-dereferencable URIs
+
 == SKOS-specific properties ==
 === SKOS consistency ===
 ==== Description ====
@@ -96,6 +103,7 @@ The [http://www.w3.org/TR/skos-reference/ SKOS reference] mentions some consiste
 NSDL Registry Agents Vocabulary uses skos:status, which is not defined in http://www.w3.org/2009/08/skos-reference/skos.rdf
 ==== Preliminary ideas on computation ====
 Determine wheter existing SKOS validators (http://www.w3.org/2004/02/skos/validation) find all of these consistency criteria.
+
 === Documentation issues ===
 ==== Description ====
 The SKOS "standard" defines a number of properties useful for documenting the meaning of the concepts in a thesaurus ([http://www.w3.org/TR/skos-reference/#notes section 7]) also in a human-readable form. Intense use of these properties leads to a well-documented thesaurus which should also improve its quality.
@@ -103,6 +111,7 @@ The SKOS "standard" defines a number of properties useful for documenting the me
 Library of Congress Thesaurus for Graphic Materials offers a high coverage of documentation properties
 ==== Preliminary ideas on computation ====
 Compute average documentation property coverage of the defined/referenced SKOS concepts.
+
 === Historical Properties usage ===
 ==== Description ====
 According to appendix D of the SKOS reference, the following properties have been removed from the current SKOS vocabulary version:
@@ -119,27 +128,40 @@ According to appendix D of the SKOS reference, the following properties have bee
 http://vocabularyserver.com/emergencias/?tema=575 uses skos:subjectIndicator
 ==== Preliminary ideas on computation ====
 Compute ratio of deprecated properties to total properties.
+
 == Domain-specific Analysis ==
 In most cases thesauri are designed and created for use in a specific domain and/or use-case within that domain. Furthermore it is important, what process is used to create and extend the thesaurus.
+
 === Recall Quality ===
 ==== Description ====
 If the thesaurus is used to support search queries, one method of assessing its quality might be to gather feedback on the usefulness of search results. This can be hard to determine automatically, so there might be needed some manual interaction with human users. To evaluate this criterion, it would be needed to test the vocabulary against documents that have been indexed with this thesaurus. Test searches have to be performed and the "usefulness" of the result needs to be rated.
 ==== Preliminary ideas on computation ====
 After search results are presented to the user, a yes/no choice control is shown that is expected to be clicked by the users, if the search led to the expected document(s). Based on the number of search requests and the number of results marked as successful, a ratio can be computed. However, in many cases no answer will/can be provided, so this has to be taken into account when performing the computation.
+
 === Concept coverage ===
 ==== Description ====
 It might also be interesting to know to what extent concepts defined in a vocabulary are used in a user-supplied set of documents. If concepts are labeled (e.g., prefLabel, altLabel), we could determine, how often these labels occur in the user-supplied text documents. This way, concepts that aren't covered by the text documents could be identified, giving an idea on how well a controlled vocabulary "fits" to a supplied text. This could be, for example, useful to automatically provide suggestions of reusable vocabularies.
+
 == Label-based Analysis ==
 === Unconnected semantically related concepts ===
 ==== Description ====
 Concepts might exist multiple times in the same thesaurus but labeled differently and are not connected (using, e.g., owl:sameAs or any SKOS concept linkage property). A similarity comparison of the different concept's labels might reveal these duplicates. Such a search could also be utilized to get a hint on rejoining unconnected components. However, results will depend heavily on the used similarity metrics and threshold decision. Similarities might also be discovered when taking into account also the documentation properties of concepts. It would also be interesting to run these similarity tests over a couple of previously unconnected controlled vocabularies and create a similarity graph between them. 
 ==== Preliminary ideas on computation ====
 A method to analyze this criterion would be to run alignment algorithms on a vocabulary and see how many alignment proposals are obtained. This is at least an indicator for the connectedness of semantically related concepts.
+
 === Concept Redundancy ===
 The degree of term precombination is among the things that may be discussed controversially between the creator(s) and user(s) of controlled vocabularies. Imagine a thesaurus containing the concepts labeled "strategy", "alliance" and "strategic alliance". Should all three concepts be contained in the thesaurus or are some of them redundant? In this example, suppose a concept A skos:broader "strategy" and A skos:broader "alliance" but not A skos:broader "strategic alliance". The thesaurus contributors would have to decide, which of the broader concepts should be used and which might me eliminated.
 Precombined terms in the vocabulary could also be found by employing a similarity search on the concept's labels. So, in the example above, it should be possible to measure the number of concepts related to the stand-alone concepts and those that are related to the precombined concept.
+
 === Language coverage ===
+==== Description ====
 Some concepts in a thesaurus are labeled in only one language, some in multiple languages. It would be desirable to have every concept labeled in each of the languages that also are used on the other concepts. So a quality criterion might be the completeness of language coverage throughout all concepts. Furthermore, for natural language texts like labels and documentation properties, a spell check could be performed. Some controlled vocabularies put concept labels or descriptions in all uppercase/lowercase which might also be regarded as quality issue.
+==== Example ====
+MARC List for Countries only for some Concepts defines french labels, not for all. Furthermore these french labels are all uppercase.
+
+==== Preliminary ideas on computation ====
+Scan for all languages that appear in labels (prefLabel, altLabel, hiddenLabel) definitions of concepts. Compute the ratio of concepts that don't provide labels in all of the found languages to the total number of concepts.
+
 === Ambiguous labeling ===
 ==== Description ====
 According to the SKOS-Reference, section 5.4 (Integrity Conditions) prefLabel, altLabel and hiddenLabel are pairwise disjoint properties. However, there are numerous vocabularies, violating this definition.
@@ -149,6 +171,7 @@ http://lod.geospecies.org/kingdoms/Af?format=rdf prefLabel and altLabel identica
 http://www.afp-ifm-thesaurus.net/t-pro/Motto prefLabel and hiddenLabel identical (motto@de)	
 ==== Preliminary ideas on computation ====
 Compute the number of ambiguously labeled concepts and the ratio to the total number of concepts.
+
 == Concept Usage ==
 === Number of in-links to a Concept (reference count) ===
 ==== Description ====
@@ -158,6 +181,7 @@ A way to gather knowledge about concept usage could be to query the SPARQL endpo
 * http://lod.openlinksw.com/ (http://lod.openlinksw.com/sparql)
 * Sindice (http://sparql.sindice.com/sparql)
 Another idea might be to utilize dataset ranking algorithms (see, for example, [http://sw-app.org/pub/ldow09-ding.pdf DING! Dataset Ranking using Formal Descriptions] and related work). Just as the [http://ilpubs.stanford.edu:8090/422/ PageRank algorithm] is used to assign a weight to "traditional" web pages, adaptions to this algorithms have been proposed to meet the needs of a semantic web (see papers about the swoogle search engine). It has yet to be reviewed, if "resource ranking" algorithms can be used to gather knowledge about the "importance" (utilization) of a concept in a thesaurus.
+
 = Thesaurus Dataset =
 Most of the criteria defined in the previous section were inspired by investigating the LVAk thesaurus, a controlled vocabulary in development by the Austrian Armed Forces. It is used to manually index documents, so terms found in the documents might not appear in the thesaurus and vice versa. Issues found in the LVAk thesaurus where mostly strucutral in nature, e.g., loose concepts, unconnected components and circular relations.
 The following is a summary of datasets that are used as examples in the criteria section:
@@ -166,10 +190,12 @@ The following is a summary of datasets that are used as examples in the criteria
 * Dbpedia categories (http://wiki.dbpedia.org/Downloads)
 * The dmGeo vocabulary from the dismarc project (http://www.dismarc.org/)
 * NSDL Registry Agents Vocabulary (http://metadataregistry.org/vocabulary/show/id/15.rdf)
-* Library of Congress Thesaurus for Graphic Materials (http://id.loc.gov/vocabulary/graphicMaterials.html)
+* Library of Congress (LOC) Thesaurus for Graphic Materials (http://id.loc.gov/vocabulary/graphicMaterials.html)
 * Microtesauro en Prevención y atención de emergencias de Bogotá (http://vocabularyserver.com/emergencias/)
 * Arbeitsstelle für Provenienzrecherche-forschung (http://www.afp-ifm-thesaurus.net/PoolParty/wiki?project=urn:uuid:1D75D6DA-8AF6-0001-10F1-127D1B40A620)
 * Geospecies Knowledge Base (http://lod.geospecies.org/kingdoms/Af.xhtml)
+* LOC MARC List for Countries (http://id.loc.gov/vocabulary/countries.html)
+
 = Related Work =
 Lots of work has already been performed in the domain of data quality, but there seems to be hardly any work dealing explicitly with the quality of thesauri.
 * This page is thematically related to the work of Annika Flemming, who published [http://sourceforge.net/apps/mediawiki/trdf/index.php?title=Quality_Criteria_for_Linked_Data_sources Quality Criteria for Linked Data sources]. Please also see the [http://lists.w3.org/Archives/Public/public-lod/2010Dec/0089.html original thread] on the LOD mailing list.
