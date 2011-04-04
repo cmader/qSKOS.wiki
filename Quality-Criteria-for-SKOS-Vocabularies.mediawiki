@@ -279,21 +279,18 @@ Another idea might be to utilize dataset ranking algorithms which is discussed i
 
 The above-mentioned vocabulary quality criteria are the result of a first, manual analysis of the following SKOS vocabularies:
 
-'''TODO: Wiki-style links please'''
-
 * [http://data.southampton.ac.uk/dataset/pressinfo.html University of Southampton, Press contacts information dataset] and [http://data.southampton.ac.uk/dataset/jacs.html JACS codes]
-* The New York Times people vocabulary (http://data.nytimes.com/)
-* Dbpedia categories (http://wiki.dbpedia.org/Downloads)
-* The dmGeo vocabulary from the dismarc project (http://www.dismarc.org/)
-* NSDL Registry Agents Vocabulary (http://metadataregistry.org/vocabulary/show/id/15.rdf)
-* Library of Congress (LOC) Thesaurus for Graphic Materials (http://id.loc.gov/vocabulary/graphicMaterials.html)
-* LOC MARC List for Countries (http://id.loc.gov/vocabulary/countries.html)
-* Microtesauro en Prevención y atención de emergencias de Bogotá (http://vocabularyserver.com/emergencias/)
-* Arbeitsstelle für Provenienzrecherche-forschung (http://www.afp-ifm-thesaurus.net/PoolParty/wiki?project=urn:uuid:1D75D6DA-8AF6-0001-10F1-127D1B40A620)
+* [http://data.nytimes.com/ The New York Times people vocabulary]
+* [http://wiki.dbpedia.org/Downloads Dbpedia categories]
+* [http://www.dismarc.org/ The dmGeo vocabulary from the dismarc project]
+* [http://metadataregistry.org/vocabulary/show/id/15.rdf NSDL Registry Agents Vocabulary]
+* [http://id.loc.gov/vocabulary/graphicMaterials.html Library of Congress (LOC) Thesaurus for Graphic Materials]
+* [http://id.loc.gov/vocabulary/countries.html LOC MARC List for Countries]
+* [http://vocabularyserver.com/emergencias/ Microtesauro en Prevención y atención de emergencias de Bogotá]
+* [http://www.afp-ifm-thesaurus.net/PoolParty/wiki?project=urn:uuid:1D75D6DA-8AF6-0001-10F1-127D1B40A620 Arbeitsstelle für Provenienzrecherche-forschung]
 * LVAk Thesaurus of the Austrian Armed Forces (not published yet)
-* Geospecies Knowledge Base (http://lod.geospecies.org/kingdoms/Af.xhtml)
-* Ontology for Representing Network Entities (http://river.styx.org/network)
-
+* [http://lod.geospecies.org/kingdoms/Af.xhtml Geospecies Knowledge Base]
+* [http://river.styx.org/network Ontology for Representing Network Entities]
 
 = Related Work =
 
