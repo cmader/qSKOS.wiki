@@ -281,7 +281,7 @@ The above-mentioned vocabulary quality criteria are the result of a first, manua
 
 '''TODO: Wiki-style links please'''
 
-* University of Southampton, Press contacts information dataset (http://data.southampton.ac.uk/dataset/pressinfo.html) and JACS codes (http://data.southampton.ac.uk/dataset/jacs.html)
+* University of Southampton, Press contacts information dataset ( http://data.southampton.ac.uk/dataset/pressinfo.html ) and JACS codes (http://data.southampton.ac.uk/dataset/jacs.html)
 * The New York Times people vocabulary (http://data.nytimes.com/)
 * Dbpedia categories (http://wiki.dbpedia.org/Downloads)
 * The dmGeo vocabulary from the dismarc project (http://www.dismarc.org/)
