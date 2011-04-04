@@ -56,7 +56,7 @@ SKOS is based on RDF, which is a graph-based data model. Therefore we can concen
 |Checking the connectivity of the graph, it is possible to identify all weakly connected components. These datasets form "islands" in the vocabulary and might be caused by incomplete data acquisition, "forgotten" test data, outdated terms and the like.
 |-
 |'''Example'''
-|The dmGeo vocabulary consists of 5 weakly connected components.'''TODO: provide reference'''
+|The dmGeo vocabulary consists of 5 weakly connected components. It was available at http://www.dismarc.org but now seems to be offline. Weakly connected components can also be found in the LVAk thesaurus.
 |-
 |'''Preliminary ideas on computation'''
 |Graph libraries like igraph (http://igraph.sourceforge.net/) can be used to identify the number of weakly connected components. The SKOS RDF graph can be converted to, for example, pajek format which can directly be read by the igraph library. In a subsequent step the weakly connected components can be identified. The R syntax would be as follows:<br/>
@@ -213,7 +213,7 @@ In most cases thesauri are designed and created for use in a specific domain and
 |
 |-
 |'''Preliminary ideas on computation'''
-|A method to analyze this criterion would be to run alignment algorithms on a vocabulary and see how many alignment proposals are obtained. This is at least an indicator for the connectedness of semantically related concepts. [Tordai2009] presents and evaluates three vocabulary alignment techniques that might be useful to compute this criterion. '''TODO: you could also use simple string metrics (Jaro-Winckler, Levenshtein)'''.
+|A method to analyze this criterion would be to run alignment algorithms on a vocabulary and see how many alignment proposals are obtained. This is at least an indicator for the connectedness of semantically related concepts. [Tordai2009] presents and evaluates three vocabulary alignment techniques that might be useful to compute this criterion. Another method of computation would be to use string metrics like [Levenshtein1965] or [Winkler1990] on the concept labels.
 |}
 
 === VQC12: Concept Redundancy ===
@@ -308,3 +308,5 @@ Lots of work has already been performed in the domain of data quality, but there
 * Toupikov et. al., DING! Dataset Ranking using Formal Descriptions, LDOW 2009
 * Page et. al., The PageRank Citation Ranking: Bringing Order to the Web., Stanford InfoLab 1999
 * Tordai et. al., Combining Vocabulary Alignment Techniques, K-CAP 2009
+* Vladimir I. Levenshtein, Binary codes capable of correcting deletions, insertions, and reversals. In: Doklady Akademii Nauk SSSR. 163, Nr. 4, 1965, pp 845–848
+* Winkler, W. E. (1990), String Comparator Metrics and Enhanced Decision Rules in the Fellegi-Sunter Model of Record Linkage, Proceedings of the Section on Survey Research Methods (American Statistical Association), pp. 354-359
