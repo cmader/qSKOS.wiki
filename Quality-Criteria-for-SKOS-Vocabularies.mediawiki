@@ -45,27 +45,26 @@ SKOS is based on RDF, which is a graph-based data model. Therefore we can concen
 |'''Example'''
 |In the press contacts information dataset from the University of Southampton (http://data.southampton.ac.uk/dataset/pressinfo.html), SKOS concepts are defined but aren't linked to other resources using SKOS properties (e.g., http://id.southampton.ac.uk/pressinfo/subject/ActiveSourceSeismology). Similarly, the http://river.styx.org/network ontology defines the concept http://river.styx.org/network#AddressFamily, but doesn't link it using SKOS properties
 |-
-|Preliminary ideas on computation
+|'''Preliminary ideas on computation'''
 |Compute the ratio of nodes with degree 0 in the graph to the total number of nodes.
 |}
 
 === VQC2: Relative number of poorly connected concepts ===
 
-==== Description ====
-
-Poorly connected concepts are lacking information whether or how they relate to other SKOS vocabularies. Whilst being more precise on the meaning of a concept, these vocabularies still don't provide enough information to support, e.g., search and retrieval tasks (see section on "loose concepts"). The definition of poorly connected concepts depends on the intended use case of the vocabulary. For example, for a thesaurus that is intended to be used in search and retrieval scenarios, a poorly connected component lacks information on broader/narrower terms and matching properties. 
-
-Especially broader and narrower relations are missing in poorly connected concepts as well as matching properties. Vocabularies containing many poorly connected vocabularies are less specific and it depends on the subject and intended use of the thesaurus if imposing a hierarchical order on the concepts makes sense at all.
-
 '''TODO: is this really a graph-based criterion? If yes, it needs a more precise definition'''
 
-==== Example ====
+{|
+|'''Description'''
+|Poorly connected concepts are lacking information whether or how they relate to other SKOS vocabularies. Whilst being more precise on the meaning of a concept, these vocabularies still don't provide enough information to support, e.g., search and retrieval tasks (see section on "loose concepts"). The definition of poorly connected concepts depends on the intended use case of the vocabulary. For example, for a thesaurus that is intended to be used in search and retrieval scenarios, a poorly connected component lacks information on broader/narrower terms and matching properties. 
 
-The New York Times people vocabulary, downloadable at http://data.nytimes.com/ only defines the SKOS properties (preflabel, inscheme, definition in some cases).
-
-==== Preliminary ideas on computation ====
-
-Define what skos properties are essential for a node in order not to be a poorly connected node. Identify those nodes in the graph that are lacking these properties and compute the ratio to the total number of nodes.
+Especially broader and narrower relations are missing in poorly connected concepts as well as matching properties. Vocabularies containing many poorly connected vocabularies are less specific and it depends on the subject and intended use of the thesaurus if imposing a hierarchical order on the concepts makes sense at all.
+|-
+|'''Example'''
+|The New York Times people vocabulary, downloadable at http://data.nytimes.com/ only defines the SKOS properties (preflabel, inscheme, definition in some cases).
+|-
+|'''Preliminary ideas on computation'''
+|Define what skos properties are essential for a node in order not to be a poorly connected node. Identify those nodes in the graph that are lacking these properties and compute the ratio to the total number of nodes.
+|}
 
 === VQC3: Giant and weakly connected components ===
 
