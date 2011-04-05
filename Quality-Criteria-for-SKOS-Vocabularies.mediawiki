@@ -83,10 +83,12 @@ furthermore: http://dbpedia.org/resource/Category:Graphics_software broader http
 
 == Linked Data specific criteria ==
 
-Some of the fundamental guidelines for Linked Data (see http://www.w3.org/DesignIssues/LinkedData.html) are as follows:
-* data is provided using standard formats (e.g., RDF) 
-* data linked to and from other resources
+When publishing Linked Data, it is important to respect the following "rules" (also see http://www.w3.org/DesignIssues/LinkedData.html):
+* data is provided using standard formats (e.g., RDF which is obviously the case for SKOS vocabularies) 
 * linked resources are dereferencable and provide further information
+* data linked to and from other resources
+
+The criteria introduced in this section provide computable metrics for measuring data linkage.
 
 === VQC4: Degree of external links ===
 
@@ -118,11 +120,28 @@ Some of the fundamental guidelines for Linked Data (see http://www.w3.org/Design
 |Write a script that dereferences all URIs in the serialized RDF; compute ratio of dereferencable URIs to non-dereferencable URIs
 |}
 
+=== VQC 6: Concept Rank ===
+
+{|
+|'''Description'''
+|The usage of its concepts can be an indicator for a vocabulary's quality. Usage can be determined by the number of external resources, referencing these concepts.
+|-
+|'''Example'''
+|
+|-
+|'''Preliminary ideas on computation'''
+|A way to gather knowledge about concept usage could be to query the SPARQL endpoints of
+* http://lod.openlinksw.com/ (http://lod.openlinksw.com/sparql)
+* Sindice (http://sparql.sindice.com/sparql)
+<br/>
+Another idea might be to utilize dataset ranking algorithms which is discussed in [Delbru2010, Toupikov2009]. Just as the PageRank [Page1999] is used to assign a weight to "traditional" web pages, adaptions to this algorithms have been proposed to meet the needs of a semantic web. It has yet to be reviewed, if "resource ranking" algorithms can be used to gather knowledge about the "importance" (utilization) of a concept in a thesaurus.
+|}
+
 == SKOS-specific criteria ==
 
 This category defines criteria that relate to specific design decisions of the SKOS ontology.
 
-=== VQC6: Multiple Relations ===
+=== VQC7: Multiple Relations ===
 
 {|
 |'''Description'''
@@ -138,7 +157,7 @@ select ?x ?y where {?x skos:broader ?y. ?y skos:narrower ?x}
 </code>
 |}
 
-=== VQC7: SKOS consistency ===
+=== VQC8: SKOS consistency ===
 
 {|
 |'''Description'''
@@ -151,7 +170,7 @@ select ?x ?y where {?x skos:broader ?y. ?y skos:narrower ?x}
 |Use existing SKOS validators (http://www.w3.org/2004/02/skos/validation) to check SKOS consistency.
 |}
 
-=== VQC8: Concept documentation coverage ===
+=== VQC9: Concept documentation coverage ===
 
 {|
 |'''Description'''
@@ -164,7 +183,7 @@ select ?x ?y where {?x skos:broader ?y. ?y skos:narrower ?x}
 |Compute average documentation property coverage of the defined/referenced SKOS concepts.
 |}
 
-=== VQC9: Deprecated property usage ===
+=== VQC10: Deprecated property usage ===
 
 {|
 |'''Description'''
@@ -190,11 +209,12 @@ select ?x ?y where {?x skos:broader ?y. ?y skos:narrower ?x}
 
 In most cases thesauri are designed and created for use in a specific domain and/or use-case within that domain. Furthermore it is important, what process is used to create and extend the thesaurus.
 
-=== VQC10: Concept usage ===
+=== VQC11: Concept usage ===
 
 {|
 |'''Description'''
 |It might also be interesting to know to what extent concepts defined in a vocabulary are used in a user-supplied set of documents. If concepts are labeled (e.g., prefLabel, altLabel), we could determine, how often these labels occur in the user-supplied text documents. This way, concepts that aren't covered by the text documents could be identified, giving an idea on how well a controlled vocabulary "fits" to a supplied text. This could be, for example, useful to automatically provide suggestions of reusable vocabularies.
+In contrast to VQC6, this criterion does not deal with concept references from other LD sources, but relies on one or more user-provided text documents that act as the basis for computation.
 |-
 |'''Example'''
 |
@@ -203,34 +223,34 @@ In most cases thesauri are designed and created for use in a specific domain and
 |
 |}
 
-=== VQC11: Unconnected semantically related concepts ===
+=== VQC12: Unconnected semantically related concepts ===
 
 {|
 |'''Description'''
 |Concepts might exist multiple times in the same thesaurus but labeled differently and are not connected (using, e.g., owl:sameAs or any SKOS concept linkage property). A similarity comparison of the different concept's labels might reveal these duplicates. Such a search could also be utilized to get a hint on rejoining unconnected components. However, results will depend heavily on the used similarity metrics and threshold decision. Similarities might also be discovered when taking into account also the documentation properties of concepts. It would also be interesting to run these similarity tests over a couple of previously unconnected controlled vocabularies and create a similarity graph between them. 
 |-
 |'''Example'''
-|
+|In the concepts http://purl.org/collections/nl/am/t-8523 a skos:prefLabel is defined as "streekvervoer" ("local transport"). Another concept,
+http://purl.org/collections/nl/am/t-6081 defines skos:altLabel "streekvervoer" and skos:prefLabel "openbaar vervoer" ("public transport"). However, these two concepts are not linked using any RDF property.
 |-
 |'''Preliminary ideas on computation'''
 |A method to analyze this criterion would be to run alignment algorithms on a vocabulary and see how many alignment proposals are obtained. This is at least an indicator for the connectedness of semantically related concepts. [Tordai2009] presents and evaluates three vocabulary alignment techniques that might be useful to compute this criterion. Another method of computation would be to use string metrics like [Levenshtein1965] or [Winkler1990] on the concept labels.
 |}
 
-=== VQC12: Concept Redundancy ===
+=== VQC13: Concept Redundancy ===
 
 {|
 |'''Description'''
 |The degree of term pre-combination is among the things that may be discussed controversially between the creator(s) and user(s) of controlled vocabularies. Imagine a thesaurus containing the concepts labeled "strategy", "alliance" and "strategic alliance". Should all three concepts be contained in the thesaurus or are some of them redundant? In this example, suppose a concept A skos:broader "strategy" and A skos:broader "alliance" but not A skos:broader "strategic alliance". The thesaurus contributors would have to decide, which of the broader concepts should be used and which might me eliminated.
-Pre-combined terms in the vocabulary could also be found by employing a similarity search on the concept's labels. So, in the example above, it should be possible to measure the number of concepts related to the stand-alone concepts and those that are related to the precombined concept.
 |-
 |'''Example'''
 |
 |-
 |'''Preliminary ideas on computation'''
-|
+|Pre-combined terms in the vocabulary could also be found by employing a similarity search on the concept's labels. So, in the example above, it should be possible to measure the number of concepts related to the stand-alone concepts and those that are related to the precombined concept.
 |}
 
-=== VQC13: Language coverage ===
+=== VQC14: Language coverage ===
 
 {|
 |'''Description'''
@@ -243,7 +263,7 @@ Pre-combined terms in the vocabulary could also be found by employing a similari
 |Scan for all languages that appear in labels (prefLabel, altLabel, hiddenLabel) definitions of concepts. Compute the ratio of concepts that don't provide labels in all of the found languages to the total number of concepts.
 |}
 
-=== VQC 14: Ambiguous labeling ===
+=== VQC 15: Ambiguous labeling ===
 
 {|
 |'''Description'''
@@ -256,23 +276,6 @@ http://www.afp-ifm-thesaurus.net/t-pro/Motto prefLabel and hiddenLabel identical
 |-
 |'''Preliminary ideas on computation'''
 |Compute the number of ambiguously labeled concepts and the ratio to the total number of concepts.
-|}
-
-=== VQC 16: Concept Rank ===
-
-{|
-|'''Description'''
-|The usage of its concepts can be an indicator for a vocabulary's quality. Usage can be determined by the number of external resources, referencing these concepts. In contrast to VQC10, this criterion deals with references to a vocabulary's concepts from other resources in the Linked Data Cloud.
-|-
-|'''Example'''
-|
-|-
-|'''Preliminary ideas on computation'''
-|A way to gather knowledge about concept usage could be to query the SPARQL endpoints of
-* http://lod.openlinksw.com/ (http://lod.openlinksw.com/sparql)
-* Sindice (http://sparql.sindice.com/sparql)
-<br/>
-Another idea might be to utilize dataset ranking algorithms which is discussed in [Delbru2010, Toupikov2009]. Just as the PageRank [Page1999] is used to assign a weight to "traditional" web pages, adaptions to this algorithms have been proposed to meet the needs of a semantic web. It has yet to be reviewed, if "resource ranking" algorithms can be used to gather knowledge about the "importance" (utilization) of a concept in a thesaurus.
 |}
 
 = Thesaurus Dataset =
@@ -291,6 +294,7 @@ The above-mentioned vocabulary quality criteria are the result of a first, manua
 * LVAk Thesaurus of the Austrian Armed Forces (not published yet)
 * [http://lod.geospecies.org/kingdoms/Af.xhtml Geospecies Knowledge Base]
 * [http://river.styx.org/network Ontology for Representing Network Entities]
+* [http://purl.org/collections/nl/am/am-thesaurus.ttl], viewable [http://semanticweb.cs.vu.nl/europeana/browse/list_graph?graph=http://purl.org/collections/nl/am/am-thesaurus.ttl here]
 
 = Related Work =
 
