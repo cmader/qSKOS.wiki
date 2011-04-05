@@ -127,7 +127,13 @@ The criteria introduced in this section provide computable metrics for measuring
 |The usage of its concepts can be an indicator for a vocabulary's quality. Usage can be determined by the number of external resources, referencing these concepts.
 |-
 |'''Example'''
-|
+|Consider the concept "http://dbpedia.org/resource/Michael_Jackson". It is, for example, referenced by the following resources:
+* http://sw.opencyc.org/2008/06/10/concept/Mx4rvWuBAJwpEbGdrcN5Y29ycA
+* http://sw.opencyc.org/2008/06/10/concept/en/MichaelJackson
+* http://sw.opencyc.org/2008/06/10/concept/en/MichaelRodrick
+* http://www.bbc.co.uk/music/artists/f27ec8db-af05-4f36-916e-3d57f91ecf5e#artist
+* http://mpii.de/yago/resource/Michael_Jackson
+* http://en.wikipedia.org/wiki/Michael_Jackson
 |-
 |'''Preliminary ideas on computation'''
 |A way to gather knowledge about concept usage could be to query the SPARQL endpoints of
