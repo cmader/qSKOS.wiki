@@ -43,7 +43,7 @@ SKOS is based on RDF, which is a graph-based data model. Therefore we can concen
 |A loose concept is a concept whose representing vertex has degree 0, taking into account both incoming and outgoing edges. It is thus not connected to any other resource, lacking valuable context information. A controlled vocabulary that contains many loose concepts is less usable for search and retrieval use cases, because, for example, no query expansion can be performed on search terms to find documents with similar content (e.g., containing synonyms of the search terms). However, loose concepts might be aligned with non SKOS-typed resources, giving a hint on the resource's meaning and are a starting point for further information on the resource.
 |-
 |'''Example'''
-|In the press contacts information dataset from the University of Southampton (http://data.southampton.ac.uk/dataset/pressinfo.html), SKOS concepts are defined but aren't linked to other resources using SKOS properties (e.g., http://id.southampton.ac.uk/pressinfo/subject/ActiveSourceSeismology). Similarly, the http://river.styx.org/network ontology defines the concept http://river.styx.org/network#AddressFamily, but doesn't link it using SKOS properties
+|In the press contacts information dataset from the University of Southampton (http://data.southampton.ac.uk/dataset/pressinfo.html), SKOS concepts are defined but aren't linked to other resources using SKOS properties (e.g., http://id.southampton.ac.uk/pressinfo/subject/ActiveSourceSeismology). Similarly, the http://river.styx.org/network ontology defines the concept http://river.styx.org/network#AddressFamily, but doesn't link it using SKOS properties.
 |-
 |'''Preliminary ideas on computation'''
 |Compute the ratio of nodes with degree 0 in the graph to the total number of nodes.
@@ -215,21 +215,7 @@ select ?x ?y where {?x skos:broader ?y. ?y skos:narrower ?x}
 
 In most cases thesauri are designed and created for use in a specific domain and/or use-case within that domain. Furthermore it is important, what process is used to create and extend the thesaurus.
 
-=== VQC11: Concept usage ===
-
-{|
-|'''Description'''
-|It might also be interesting to know to what extent concepts defined in a vocabulary are used in a user-supplied set of documents. If concepts are labeled (e.g., prefLabel, altLabel), we could determine, how often these labels occur in the user-supplied text documents. This way, concepts that aren't covered by the text documents could be identified, giving an idea on how well a controlled vocabulary "fits" to a supplied text. This could be, for example, useful to automatically provide suggestions of reusable vocabularies.
-In contrast to VQC6, this criterion does not deal with concept references from other LD sources, but relies on one or more user-provided text documents that act as the basis for computation.
-|-
-|'''Example'''
-|
-|-
-|'''Preliminary ideas on computation'''
-|
-|}
-
-=== VQC12: Unconnected semantically related concepts ===
+=== VQC11: Unconnected semantically related concepts ===
 
 {|
 |'''Description'''
@@ -243,20 +229,20 @@ http://purl.org/collections/nl/am/t-6081 defines skos:altLabel "streekvervoer" a
 |A method to analyze this criterion would be to run alignment algorithms on a vocabulary and see how many alignment proposals are obtained. This is at least an indicator for the connectedness of semantically related concepts. [Tordai2009] presents and evaluates three vocabulary alignment techniques that might be useful to compute this criterion. Another method of computation would be to use string metrics like [Levenshtein1965] or [Winkler1990] on the concept labels.
 |}
 
-=== VQC13: Concept Redundancy ===
+=== VQC12: Concept Redundancy ===
 
 {|
 |'''Description'''
 |The degree of term pre-combination is among the things that may be discussed controversially between the creator(s) and user(s) of controlled vocabularies. Imagine a thesaurus containing the concepts labeled "strategy", "alliance" and "strategic alliance". Should all three concepts be contained in the thesaurus or are some of them redundant? In this example, suppose a concept A skos:broader "strategy" and A skos:broader "alliance" but not A skos:broader "strategic alliance". The thesaurus contributors would have to decide, which of the broader concepts should be used and which might me eliminated.
 |-
 |'''Example'''
-|
+|The Library of Congress Subject Headings defines Concepts labeled (skos:prefLabel) "History--Philosophy" (http://id.loc.gov/authorities/sh85061223#concept), "History" (http://id.loc.gov/authorities/sh85061212#concept) and "Philosophy" (http://id.loc.gov/authorities/sh85100849#concept) that are not related to one another. However, a concept with the skos:prefLabel "Church history--Philosophy" is has only a relation (skos:broader) to "History--Philosophy", not to "Philosophy" or "History".
 |-
 |'''Preliminary ideas on computation'''
 |Pre-combined terms in the vocabulary could also be found by employing a similarity search on the concept's labels. So, in the example above, it should be possible to measure the number of concepts related to the stand-alone concepts and those that are related to the precombined concept.
 |}
 
-=== VQC14: Language coverage ===
+=== VQC13: Language coverage ===
 
 {|
 |'''Description'''
@@ -269,7 +255,7 @@ http://purl.org/collections/nl/am/t-6081 defines skos:altLabel "streekvervoer" a
 |Scan for all languages that appear in labels (prefLabel, altLabel, hiddenLabel) definitions of concepts. Compute the ratio of concepts that don't provide labels in all of the found languages to the total number of concepts.
 |}
 
-=== VQC 15: Ambiguous labeling ===
+=== VQC 14: Ambiguous labeling ===
 
 {|
 |'''Description'''
@@ -300,7 +286,8 @@ The above-mentioned vocabulary quality criteria are the result of a first, manua
 * LVAk Thesaurus of the Austrian Armed Forces (not published yet)
 * [http://lod.geospecies.org/kingdoms/Af.xhtml Geospecies Knowledge Base]
 * [http://river.styx.org/network Ontology for Representing Network Entities]
-* [http://purl.org/collections/nl/am/am-thesaurus.ttl], viewable [http://semanticweb.cs.vu.nl/europeana/browse/list_graph?graph=http://purl.org/collections/nl/am/am-thesaurus.ttl here]
+* [http://purl.org/collections/nl/am/am-thesaurus.ttl Thesaurus of the Amsterdam Museum], viewable [http://semanticweb.cs.vu.nl/europeana/browse/list_graph?graph=http://purl.org/collections/nl/am/am-thesaurus.ttl here]
+* [http://id.loc.gov/download/ Library of Congress Subject Headings (LCSH)]
 
 = Related Work =
 
