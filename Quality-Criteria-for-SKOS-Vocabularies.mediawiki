@@ -65,7 +65,7 @@ g <- read.graph("skosgraph.net", format="pajek")
 components <- decompose.graph(g, mode="weak")
 length(components)
 </code>
-
+<br/>
 A well-known algorithm used for computation of this criterion is described in [Hopcroft1973].
 
 |}
