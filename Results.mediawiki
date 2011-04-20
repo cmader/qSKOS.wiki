@@ -14,4 +14,6 @@
 | [http://data.nytimes.com/descriptors.rdf New York Times Subject Descriptors] || 10692 || 747 || 0
 |-
 | [http://river.styx.org/network Ontology for Representing Network Entities] || 94 || 11 || 1
+|-
+| LVAk thesaurus || 47034 || 13411 || 0
 |}
