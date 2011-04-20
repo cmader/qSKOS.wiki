@@ -104,7 +104,7 @@ The criteria introduced in this section provide computable metrics for measuring
 * prevent duplication of information
 |-
 |'''Example'''
-|The New York Times People Vocabulary is aligned to dbpedia using owl:sameAs properties (e.g., http://data.nytimes.com/64870337666324078863).
+|The New York Times People Vocabulary is aligned to dbpedia using owl:sameAs properties (e.g., http://data.nytimes.com/64870337666324078863 ).
 |-
 |'''Preliminary ideas on computation'''
 |Count each concept's links to external resources and compute an average over all concepts in the vocabulary. 
