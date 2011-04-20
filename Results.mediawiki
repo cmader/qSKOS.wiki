@@ -1,0 +1,5 @@
+{|
+| Vocabulary || # Triples || # Concepts
+|-
+| Standard Thesaurus Wirtschaft || 100 || 100
+|}
