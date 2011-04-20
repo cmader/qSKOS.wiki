@@ -1,5 +1,7 @@
 {|
-| '''Vocabulary''' || '''# Triples''' || '''# Concepts'''
+| '''Vocabulary''' || '''# Triples''' || '''# Concepts''' || '''# Loose Concepts
 |-
-| Standard Thesaurus Wirtschaft ||  || 
+| [http://zbw.eu/stw/versions/8.06/download/ Standard Thesaurus Wirtschaft] ||  ||  ||
+|-
+| [http://data.southampton.ac.uk/dataset/pressinfo.html Press contacts information dataset (University of Southampton)] ||  ||  ||
 |}
