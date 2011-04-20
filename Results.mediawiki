@@ -1,5 +1,5 @@
 {|
-| '''Vocabulary''' || '''# Triples''' || '''# Concepts''' || '''[[Quality-Criteria-for-SKOS-Vocabularies#VQC1|# Loose Concepts]]'''
+| '''Vocabulary''' || '''# Triples''' || '''# Concepts''' || '''# Loose Concepts]]'''
 |-
 | [http://zbw.eu/stw/versions/8.06/download/ Standard Thesaurus Wirtschaft] || 107496 || 6524 || 0
 |-
