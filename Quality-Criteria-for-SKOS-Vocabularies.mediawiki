@@ -36,7 +36,7 @@ The vocabulary quality criteria (VQC) defined in the following sections should b
 
 SKOS is based on RDF, which is a graph-based data model. Therefore we can concentrate on the vocabulary's graph-based structure for assessing the quality of SKOS vocabularies and apply graph- and network-analysis techniques.
 
-=== {{anchor|VQC1}} VQC1: Relative number of loose concepts ===
+=== VQC1: Relative number of loose concepts ===
 
 {|
 |'''Description'''
