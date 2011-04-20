@@ -5,13 +5,13 @@
 |-
 | [http://data.southampton.ac.uk/dataset/pressinfo.html Press contacts information dataset (University of Southampton)] || 7488 || 1125 || 1125
 |-
-| [http://data.nytimes.com/people.rdf New York Times People] ||  ||  ||
+| [http://data.nytimes.com/people.rdf New York Times People] || 103497 || 4979 || 0
 |-
-| [http://data.nytimes.com/organizations.rdf New York Times Organizations] ||  ||  ||
+| [http://data.nytimes.com/organizations.rdf New York Times Organizations] || 59562 || 3044 || 0
 |-
-| [http://data.nytimes.com/locations.rdf New York Times Locations] ||  ||  ||
+| [http://data.nytimes.com/locations.rdf New York Times Locations] || 172142 || 1920 || 0
 |-
-| [http://data.nytimes.com/descriptors.rdf New York Times Subject Descriptors] ||  ||  ||
+| [http://data.nytimes.com/descriptors.rdf New York Times Subject Descriptors] || 10692 || 747 || 0
 |-
-| [http://river.styx.org/network Ontology for Representing Network Entities] ||  ||  ||
+| [http://river.styx.org/network Ontology for Representing Network Entities] || 94 || 11 || 1
 |}
