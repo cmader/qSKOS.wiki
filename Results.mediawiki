@@ -12,4 +12,6 @@
 | [http://data.nytimes.com/locations.rdf New York Times Locations] ||  ||  ||
 |-
 | [http://data.nytimes.com/descriptors.rdf New York Times Subject Descriptors] ||  ||  ||
+|-
+| [http://river.styx.org/network Ontology for Representing Network Entities] ||  ||  ||
 |}
