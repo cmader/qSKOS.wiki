@@ -1,19 +1,19 @@
 {|
-| '''Vocabulary''' || '''# Triples''' || '''# Concepts''' || '''# Loose Concepts'''
+| '''Vocabulary''' || '''# Triples''' || '''# Concepts''' || '''# Loose Concepts''' || '''# Weakly connected components
 |-
-| [http://zbw.eu/stw/versions/8.06/download/ Standard Thesaurus Wirtschaft] || 107495 || 6524 || 0
+| [http://zbw.eu/stw/versions/8.06/download/ Standard Thesaurus Wirtschaft] || 107495 || 6524 || 0 || ?
 |-
-| [http://data.southampton.ac.uk/dataset/pressinfo.html Press contacts information dataset (University of Southampton)] || 7487 || 1125 || 1125
+| [http://data.southampton.ac.uk/dataset/pressinfo.html Press contacts information dataset (University of Southampton)] || 7487 || 1125 || 1125 || ?
 |-
-| [http://data.nytimes.com/people.rdf New York Times People] || 103496 || 4979 || 0
+| [http://data.nytimes.com/people.rdf New York Times People] || 103496 || 4979 || 0 || ?
 |-
-| [http://data.nytimes.com/organizations.rdf New York Times Organizations] || 59561 || 3044 || 0
+| [http://data.nytimes.com/organizations.rdf New York Times Organizations] || 59561 || 3044 || 0 || ?
 |-
-| [http://data.nytimes.com/locations.rdf New York Times Locations] || 172141 || 1920 || 0
+| [http://data.nytimes.com/locations.rdf New York Times Locations] || 172141 || 1920 || 0 || ?
 |-
-| [http://data.nytimes.com/descriptors.rdf New York Times Subject Descriptors] || 10691 || 747 || 0
+| [http://data.nytimes.com/descriptors.rdf New York Times Subject Descriptors] || 10691 || 747 || 0 || ?
 |-
-| [http://river.styx.org/network Ontology for Representing Network Entities] || 93 || 11 || 1
+| [http://river.styx.org/network Ontology for Representing Network Entities] || 93 || 11 || 1 || ?
 |-
-| LVAk thesaurus || 47033 || 13411 || 0
+| LVAk thesaurus || 47033 || 13411 || 0 || 32
 |}
