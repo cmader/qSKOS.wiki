@@ -5,7 +5,7 @@
 |-
 | [http://data.southampton.ac.uk/dataset/pressinfo.html Press contacts information dataset (University of Southampton)] || 7487 || 1125 || 1125 || 1125
 |-
-| [http://data.nytimes.com/people.rdf New York Times People] || 103496 || 4979 || 0 || ?
+| [http://data.nytimes.com/people.rdf New York Times People] || 103496 || 4979 || 0 || 1
 |-
 | [http://data.nytimes.com/organizations.rdf New York Times Organizations] || 59561 || 3044 || 0 || ?
 |-
