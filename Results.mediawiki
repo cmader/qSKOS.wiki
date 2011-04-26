@@ -7,13 +7,13 @@
 |-
 | [http://data.nytimes.com/people.rdf New York Times People] || 103496 || 4979 || 0 || 1
 |-
-| [http://data.nytimes.com/organizations.rdf New York Times Organizations] || 59561 || 3044 || 0 || ?
+| [http://data.nytimes.com/organizations.rdf New York Times Organizations] || 59561 || 3044 || 0 || 1
 |-
-| [http://data.nytimes.com/locations.rdf New York Times Locations] || 172141 || 1920 || 0 || ?
+| [http://data.nytimes.com/locations.rdf New York Times Locations] || 172141 || 1920 || 0 || 1
 |-
-| [http://data.nytimes.com/descriptors.rdf New York Times Subject Descriptors] || 10691 || 747 || 0 || ?
+| [http://data.nytimes.com/descriptors.rdf New York Times Subject Descriptors] || 10691 || 747 || 0 || 1
 |-
-| [http://river.styx.org/network Ontology for Representing Network Entities] || 93 || 11 || 1 || ?
+| [http://river.styx.org/network Ontology for Representing Network Entities] || 93 || 11 || 1 || 4
 |-
 | LVAk thesaurus || 47033 || 13411 || 0 || 32
 |}
