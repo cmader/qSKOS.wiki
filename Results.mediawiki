@@ -1,5 +1,5 @@
 {|
-| '''Vocabulary''' || '''# Triples''' || '''# Concepts''' || '''# Loose Concepts''' || '''# Weakly Connected Components''' || '''# Minimum Cycles
+| '''Vocabulary''' || '''# Triples''' || '''# Concepts''' || '''# Loose Concepts''' || '''# Weakly Connected Components''' || '''# Minimum Cycles'''
 |-
 | [http://zbw.eu/stw/versions/8.06/download/ Standard Thesaurus Wirtschaft] || 107495 || 6524 || 0 || 1 || 0
 |-
