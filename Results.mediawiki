@@ -3,7 +3,7 @@
 |-
 | [http://zbw.eu/stw/versions/8.06/download/ Standard Thesaurus Wirtschaft] || 107495 || 6524 || 0 || 1 || 0
 |-
-| [http://data.southampton.ac.uk/dataset/pressinfo.html Press contacts information dataset (University of Southampton)] || 7487 || 1125 || 1125 || 1125 || ?
+| [http://data.southampton.ac.uk/dataset/pressinfo.html Press contacts information dataset (University of Southampton)] || 7487 || 1125 || 1125 || 1125 || 0
 |-
 | [http://data.nytimes.com/people.rdf New York Times People] || 103496 || 4979 || 0 || 1 || ?
 |-
