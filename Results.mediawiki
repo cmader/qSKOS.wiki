@@ -1,7 +1,7 @@
 {|
-| '''Vocabulary''' || '''# Triples''' || '''# Concepts''' || '''# Loose Concepts''' || '''# Weakly Connected Components''' || '''# Minimum Cycles''' || '''Degree of external links per concept''' || '''Link Target Availability'''
+| '''Vocabulary''' || '''# Triples''' || '''# Concepts''' || '''# Loose Concepts''' || '''# Weakly Connected Components''' || '''# Minimum Cycles''' || '''Avg. number of external links per concept''' || '''Link Target Availability'''
 |-
-| [http://zbw.eu/stw/versions/8.06/download/ Standard Thesaurus Wirtschaft] || 107495 || 6524 || 0 || 1 || 0 || ? || ?
+| [http://zbw.eu/stw/versions/8.06/download/ Standard Thesaurus Wirtschaft] || 107495 || 6524 || 0 || 1 || 0 || 0 || ?
 |-
 | [http://data.southampton.ac.uk/dataset/pressinfo.html Press contacts information dataset (University of Southampton)] || 7487 || 1125 || 1125 || 1125 || 0 || ? || ?
 |-
