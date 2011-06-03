@@ -149,7 +149,7 @@ Another idea might be to utilize dataset ranking algorithms which is discussed i
 
 This category defines criteria that relate to specific design decisions of the SKOS ontology.
 
-=== VQC7a: SKOS ontology consistency ===
+=== VQC7: SKOS ontology consistency ===
 
 {|
 |'''Description'''
@@ -162,7 +162,7 @@ This category defines criteria that relate to specific design decisions of the S
 |Check all used SKOS terms of the vocabulary for their appearance in the SKOS standard document.
 |}
 
-=== VQC7b: SKOS semantic consistency ===
+=== VQC8: SKOS semantic consistency ===
 
 {|
 |'''Description'''
@@ -172,27 +172,6 @@ This category defines criteria that relate to specific design decisions of the S
 |-
 |'''Preliminary ideas on computation'''
 |Use existing SKOS validators (http://www.w3.org/2004/02/skos/validation) to check SKOS consistency.
-|}
-
-=== VQC8: Property Partition Coverage ===
-
-{|
-|'''Description'''
-|According to the SKOS reference documentation, the set of SKOS properties can be partitioned into subsets regarding the type of the expressed information:
-*concept schemes
-*lexical labels
-*notations
-*documentation
-*semantic relations
-*collections
-*mappings
-Depending on the intended use case(s) of the vocabulary, the distribution of properties among the subsets listed above varies. For example, to keep vocabularies readable for human beings, it would be desirable to have a high percentage of properties in the "lexical labels" or "documentation" subsets whereas taxonomies and thesauri would need a good coverage of semantic relations and mappings.
-|-
-|'''Example'''
-|Library of Congress Thesaurus for Graphic Materials offers a high coverage of documentation properties
-|-
-|'''Preliminary ideas on computation'''
-|Identify use cases and assign weights to each subset defined above. Depending on the properties distribution among the subsets and taking into account the weights, it is possible to identify the best-matching use case for the vocabulary.
 |}
 
 === VQC9: Deprecated property usage ===
@@ -306,6 +285,27 @@ http://purl.org/collections/nl/am/t-6081 defines skos:altLabel "streekvervoer" a
 |-
 |'''Preliminary ideas on computation'''
 |Create both a 'deflated' and 'inflated' version of the vocabulary, i.e. a version containing a minimum set of edges (i.e. SKOS relations) and a version that contains all edges that can be infered from the minimum set. Based on the cardinality of the edge set of all three graphs (deflated, inflated, and the original graph) it can be calculated where between the two extremes the original graph is situated.
+|}
+
+=== VP2: Property Partition Coverage ===
+
+{|
+|'''Description'''
+|According to the SKOS reference documentation, the set of SKOS properties can be partitioned into subsets regarding the type of the expressed information:
+*concept schemes
+*lexical labels
+*notations
+*documentation
+*semantic relations
+*collections
+*mappings
+Depending on the intended use case(s) of the vocabulary, the distribution of properties among the subsets listed above varies. For example, to keep vocabularies readable for human beings, it would be desirable to have a high percentage of properties in the "lexical labels" or "documentation" subsets whereas taxonomies and thesauri would need a good coverage of semantic relations and mappings.
+|-
+|'''Example'''
+|Library of Congress Thesaurus for Graphic Materials offers a high coverage of documentation properties
+|-
+|'''Preliminary ideas on computation'''
+|Identify use cases and assign weights to each subset defined above. Depending on the properties distribution among the subsets and taking into account the weights, it is possible to identify the best-matching use case for the vocabulary.
 |}
 
 = Thesaurus Dataset =
