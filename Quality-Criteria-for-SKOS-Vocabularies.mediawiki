@@ -46,7 +46,7 @@ SKOS is based on RDF, which is a graph-based data model. Therefore we can concen
 |In the press contacts information dataset from the University of Southampton (http://data.southampton.ac.uk/dataset/pressinfo.html), SKOS concepts are defined but aren't linked to other resources using SKOS properties (e.g., http://id.southampton.ac.uk/pressinfo/subject/ActiveSourceSeismology). Similarly, the http://river.styx.org/network ontology defines the concept http://river.styx.org/network#AddressFamily, but doesn't link it using SKOS properties.
 |-
 |'''Preliminary ideas on computation'''
-|Compute the ratio of nodes with degree 0 in the graph to the total number of nodes.
+|Compute the ratio of nodes with degree 0 in the graph to the total number of nodes. A lower ratio means a better vocabulary quality.
 |}
 
 === VQC2: Weakly connected components ===
@@ -66,8 +66,7 @@ components <- decompose.graph(g, mode="weak")
 length(components)
 </code>
 <br/>
-A well-known algorithm used for computation of this criterion is described in [Hopcroft1973].
-
+A well-known algorithm used for computation of this criterion is described in [Hopcroft1973]. In a controlled vocabulary it would be desirable to only have one "giant component" and no weakly connected components.
 |}
 
 === VQC3: Cyclic Relations ===
@@ -104,7 +103,7 @@ The criteria introduced in this section provide computable metrics for measuring
 * prevent duplication of information
 |-
 |'''Example'''
-|The New York Times People Vocabulary is aligned to dbpedia using owl:sameAs properties (e.g., http://data.nytimes.com/64870337666324078863 ).
+|The New York Times People Vocabulary is aligned to dbpedia using owl:sameAs properties (e.g., http://data.nytimes.com/64870337666324078863).
 |-
 |'''Preliminary ideas on computation'''
 |Count each concept's links to external resources and compute an average over all concepts in the vocabulary. 
@@ -123,7 +122,7 @@ The criteria introduced in this section provide computable metrics for measuring
 |Write a script that dereferences all URIs in the serialized RDF; compute ratio of dereferencable URIs to non-dereferencable URIs
 |}
 
-=== VQC 6: Concept Rank ===
+=== VQC6: Concept Rank ===
 
 {|
 |'''Description'''
@@ -150,49 +149,53 @@ Another idea might be to utilize dataset ranking algorithms which is discussed i
 
 This category defines criteria that relate to specific design decisions of the SKOS ontology.
 
-=== VQC7: Multiple Relations ===
+=== VQC7a: SKOS ontology consistency ===
 
 {|
 |'''Description'''
-|Suppose the triples stating "A skos:broader B" and "A skos:narrower B". These are also valid statements concerning the SKOS data model, but it doesn't provide valuable information and intuitively suggests an inconsistency. Another occurrence of multiple relations are simple redundancies, like "A skos:broader B" and "B skos:narrower A".
+|The vocabulary should not invent any new terms within the SKOS namespace. 
 |-
 |'''Example'''
-|University of Southampton: http://id.southampton.ac.uk/JACS/L3.11 broader http://id.southampton.ac.uk/JACS/L1.02, http://id.southampton.ac.uk/JACS/L1.02 narrower http://id.southampton.ac.uk/JACS/L3.11
+|NSDL Registry Agents Vocabulary uses skos:status, which is not defined in http://www.w3.org/2009/08/skos-reference/skos.rdf
 |-
 |'''Preliminary ideas on computation'''
-|First, pairs of SKOS relations that could lead to such intuitive inconsistencies have to be identified. Every appearance of such a pair in the instance data counts as one faulty relation. The ratio of the total number of connections to the faulty connection could be used to rank this criterion. Especially for big graphs (hundreds of concepts) it seems appropriate to use a graph library for computation of this criterion. A subgraph containing only potentially conflicting relations (e.g., skos:broader and skos:narrower in the example above) can be created. By utilizing the functions of the graph library to identify multiple edges (same or opposite direction) between 2 vertices, faulty relations can be identified. If the vocabulary is already accessible in a triple store, another way to identify nodes that match this criterion could be SPARQL queries like the following:<br>
-<code>
-select ?x ?y where {?x skos:broader ?y. ?y skos:narrower ?x}
-</code>
+|Check all used SKOS terms of the vocabulary for their appearance in the SKOS standard document.
 |}
 
-=== VQC8: SKOS consistency ===
+=== VQC7b: SKOS semantic consistency ===
 
 {|
 |'''Description'''
 |The [http://www.w3.org/TR/skos-reference/ SKOS reference] mentions some consistency criteria that must not be violated in order to comply with the SKOS data model and design guidelines. So compliance to the SKOS reference constitutes a quality criterion.
 |-
 |'''Example'''
-|NSDL Registry Agents Vocabulary uses skos:status, which is not defined in http://www.w3.org/2009/08/skos-reference/skos.rdf
 |-
 |'''Preliminary ideas on computation'''
 |Use existing SKOS validators (http://www.w3.org/2004/02/skos/validation) to check SKOS consistency.
 |}
 
-=== VQC9: Concept documentation coverage ===
+=== VQC8: Property Partition Coverage ===
 
 {|
 |'''Description'''
-|The SKOS "standard" defines a number of properties useful for documenting the meaning of the concepts in a thesaurus ([http://www.w3.org/TR/skos-reference/#notes section 7]) also in a human-readable form. Intense use of these properties leads to a well-documented thesaurus which should also improve its quality.
+|According to the SKOS reference documentation, the set of SKOS properties can be partitioned into subsets regarding the type of the expressed information:
+*concept schemes
+*lexical labels
+*notations
+*documentation
+*semantic relations
+*collections
+*mappings
+Depending on the intended use case(s) of the vocabulary, the distribution of properties among the subsets listed above varies. For example, to keep vocabularies readable for human beings, it would be desirable to have a high percentage of properties in the "lexical labels" or "documentation" subsets whereas taxonomies and thesauri would need a good coverage of semantic relations and mappings.
 |-
 |'''Example'''
 |Library of Congress Thesaurus for Graphic Materials offers a high coverage of documentation properties
 |-
 |'''Preliminary ideas on computation'''
-|Compute average documentation property coverage of the defined/referenced SKOS concepts.
+|Identify use cases and assign weights to each subset defined above. Depending on the properties distribution among the subsets and taking into account the weights, it is possible to identify the best-matching use case for the vocabulary.
 |}
 
-=== VQC10: Deprecated property usage ===
+=== VQC9: Deprecated property usage ===
 
 {|
 |'''Description'''
@@ -214,11 +217,54 @@ select ?x ?y where {?x skos:broader ?y. ?y skos:narrower ?x}
 |Compute ratio of deprecated properties to total properties.
 |}
 
+== Labeling issues ==
+
+=== VQC10: No human-readable labels defined ===
+
+{|
+|'''Description'''
+|To make the vocabulary more convenient for humans to use, classes (Concept, ConceptScheme, Collection) should be labeled using prefLabel or rdfs:label.
+|-
+|'''Example'''
+|
+|-
+|'''Preliminary ideas on computation'''
+|Compute the ratio of labeled classes to all classes in the vocabulary.
+|}
+
+=== VQC11: Language coverage ===
+
+{|
+|'''Description'''
+|Some concepts in a thesaurus are labeled in only one language, some in multiple languages. It may be desirable to have each concept labeled in each of the languages that also are used on the other concepts. So a quality criterion might be the completeness of language coverage throughout all concepts. Furthermore, for natural language texts like labels and documentation properties, a spell check could be performed. Some controlled vocabularies put concept labels or descriptions in all uppercase/lowercase which might also be regarded as quality issue.
+|-
+|'''Example'''
+|The MARC List for Countries (http://id.loc.gov/vocabulary/countries.html) defines french labels for some but not all labels. Furthermore these french labels are all uppercase, while the other labels are lowercase.
+|-
+|'''Preliminary ideas on computation'''
+|Scan for all languages that appear in labels (prefLabel, altLabel, hiddenLabel) definitions of concepts. Compute the ratio of concepts that don't provide labels in all of the found languages to the total number of concepts.
+|}
+
+=== VQC12: Ambiguous labeling ===
+
+{|
+|'''Description'''
+|According to the SKOS-Reference, section 5.4 (Integrity Conditions) prefLabel, altLabel and hiddenLabel are pairwise disjoint properties. However, there are numerous vocabularies violating this definition.
+|-
+|'''Example'''
+|http://www.afp-ifm-thesaurus.net/t-pro/Merkzeichen prefLabel and altLabel identical (marques@fr)
+http://lod.geospecies.org/kingdoms/Af?format=rdf prefLabel and altLabel identical (Bacteria)
+http://www.afp-ifm-thesaurus.net/t-pro/Motto prefLabel and hiddenLabel identical (motto@de)	
+|-
+|'''Preliminary ideas on computation'''
+|Compute the number of ambiguously labeled concepts and the ratio to the total number of concepts.
+|}
+
 == Domain-specific / other criteria ==
 
 In most cases thesauri are designed and created for use in a specific domain and/or use-case within that domain. Furthermore it is important, what process is used to create and extend the thesaurus.
 
-=== VQC11: Unconnected semantically related concepts ===
+=== VQC13: Unconnected semantically related concepts ===
 
 {|
 |'''Description'''
@@ -232,7 +278,7 @@ http://purl.org/collections/nl/am/t-6081 defines skos:altLabel "streekvervoer" a
 |A method to analyze this criterion would be to run alignment algorithms on a vocabulary and see how many alignment proposals are obtained. This is at least an indicator for the connectedness of semantically related concepts. [Tordai2009] presents and evaluates three vocabulary alignment techniques that might be useful to compute this criterion. Another method of computation would be to use string metrics like [Levenshtein1965] or [Winkler1990] on the concept labels.
 |}
 
-=== VQC12: Concept Redundancy ===
+=== VQC14: Concept Redundancy ===
 
 {|
 |'''Description'''
@@ -245,32 +291,21 @@ http://purl.org/collections/nl/am/t-6081 defines skos:altLabel "streekvervoer" a
 |Pre-combined terms in the vocabulary could also be found by employing a similarity search on the concept's labels. So, in the example above, it should be possible to measure the number of concepts related to the stand-alone concepts and those that are related to the precombined concept.
 |}
 
-=== VQC13: Language coverage ===
+= Other Vocabulary Properties =
+
+== Structural Properties ==
+
+=== VP1: Redundant Relationships ===
 
 {|
 |'''Description'''
-|Some concepts in a thesaurus are labeled in only one language, some in multiple languages. It may be desirable to have each concept labeled in each of the languages that also are used on the other concepts. So a quality criterion might be the completeness of language coverage throughout all concepts. Furthermore, for natural language texts like labels and documentation properties, a spell check could be performed. Some controlled vocabularies put concept labels or descriptions in all uppercase/lowercase which might also be regarded as quality issue.
+|Using SKOS data can be represented in different ways, containing the same information. One example are the broader and narrower properties which are inverse properties. If a triple sets two concepts A and B into relation by stating A skos:broader B, the same information can be expressed using B skos:narrower A. Usage of the properties hasTopConcept vs. topConceptOf is a very similar case. We can learn from the SKOS reference document that additional triples can be infered from existing information, hence a vocabulary can form a lean graph with only the minimum relations between the resources or, on the other hand, contains all possible triples that can be infered. This is especially important for SPARQL queries when it is, for example, not clear if skos:broaderTransitive can be used.
 |-
 |'''Example'''
-|The MARC List for Countries (http://id.loc.gov/vocabulary/countries.html) defines french labels for some but not all labels. Furthermore these french labels are all uppercase, while the other labels are lowercase.
+|A broader B, B broader C, A broader C but not A broaderTransitive B and B broaderTransitive C
 |-
 |'''Preliminary ideas on computation'''
-|Scan for all languages that appear in labels (prefLabel, altLabel, hiddenLabel) definitions of concepts. Compute the ratio of concepts that don't provide labels in all of the found languages to the total number of concepts.
-|}
-
-=== VQC 14: Ambiguous labeling ===
-
-{|
-|'''Description'''
-|According to the SKOS-Reference, section 5.4 (Integrity Conditions) prefLabel, altLabel and hiddenLabel are pairwise disjoint properties. However, there are numerous vocabularies, violating this definition.
-|-
-|'''Example'''
-|http://www.afp-ifm-thesaurus.net/t-pro/Merkzeichen prefLabel and altLabel identical (marques@fr)
-http://lod.geospecies.org/kingdoms/Af?format=rdf prefLabel and altLabel identical (Bacteria)
-http://www.afp-ifm-thesaurus.net/t-pro/Motto prefLabel and hiddenLabel identical (motto@de)	
-|-
-|'''Preliminary ideas on computation'''
-|Compute the number of ambiguously labeled concepts and the ratio to the total number of concepts.
+|Create both a 'deflated' and 'inflated' version of the vocabulary, i.e. a version containing a minimum set of edges (i.e. SKOS relations) and a version that contains all edges that can be infered from the minimum set. Based on the cardinality of the edge set of all three graphs (deflated, inflated, and the original graph) it can be calculated where between the two extremes the original graph is situated.
 |}
 
 = Thesaurus Dataset =
@@ -293,9 +328,6 @@ The above-mentioned vocabulary quality criteria are the result of a first, manua
 * [http://id.loc.gov/download/ Library of Congress Subject Headings (LCSH)]
 
 = Related Work =
-
-'''TODO: Wiki-style links please'''
-
 
 Lots of work has already been performed in the domain of data quality, but there seems to be hardly any work dealing explicitly with vocabulary quality.
 * This page is thematically related to the work of Annika Flemming, who published [http://sourceforge.net/apps/mediawiki/trdf/index.php?title=Quality_Criteria_for_Linked_Data_sources Quality Criteria for Linked Data sources]. Please also see the [http://lists.w3.org/Archives/Public/public-lod/2010Dec/0089.html original thread] on the LOD mailing list.
