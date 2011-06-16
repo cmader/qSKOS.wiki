@@ -270,6 +270,19 @@ http://purl.org/collections/nl/am/t-6081 defines skos:altLabel "streekvervoer" a
 |Pre-combined terms in the vocabulary could also be found by employing a similarity search on the concept's labels. So, in the example above, it should be possible to measure the number of concepts related to the stand-alone concepts and those that are related to the precombined concept.
 |}
 
+=== VQC15: Concept documentation coverage ===
+
+{|
+|'''Description'''
+|The SKOS "standard" defines a number of properties useful for documenting the meaning of the concepts in a thesaurus ([http://www.w3.org/TR/skos-reference/#notes section 7]) also in a human-readable form. Intense use of these properties leads to a well-documented thesaurus which should also improve its quality.
+|-
+|'''Example'''
+|Library of Congress Thesaurus for Graphic Materials offers a high coverage of documentation properties
+|-
+|'''Preliminary ideas on computation'''
+|Compute average documentation property coverage of the defined/referenced SKOS concepts.
+|}
+
 = Other Vocabulary Properties =
 
 == Structural Properties ==
