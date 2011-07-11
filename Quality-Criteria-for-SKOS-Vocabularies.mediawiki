@@ -143,7 +143,7 @@ The criteria introduced in this section provide computable metrics for measuring
 * Sindice (http://sparql.sindice.com/sparql)
 
 <p>
-For each concept defined in the vocabulary, a sparql query (against, e.g. the sindice endpoint) is issued that returns the number of triples, the concept shows up as the object. An estimation of other vocabularies referencing the concept can be obtained by examining the host part of the returned triple subject URIs. The average concept rank thus can be calculated by the number of those hosts that are different from the host where the source vocabulary is located, compared to all concepts defined in the vocabulary.
+For each concept defined in the vocabulary, a sparql query (against, e.g. the Sindice endpoint) is issued that returns the number of triples, the concept shows up as the object. An estimation of other vocabularies referencing the concept can be obtained by examining the host part of the returned triple subject URIs. The average concept rank thus can be calculated by the number of those hosts that are different from the host where the source vocabulary is located, compared to all concepts defined in the vocabulary.
 </p>
 
 <p>
