@@ -141,8 +141,11 @@ The criteria introduced in this section provide computable metrics for measuring
 |A way to gather knowledge about concept usage could be to query the SPARQL endpoints of
 * http://lod.openlinksw.com/ (http://lod.openlinksw.com/sparql)
 * Sindice (http://sparql.sindice.com/sparql)
+
+For each concept defined in the vocabulary, a sparql query (against, e.g. the sindice endpoint) is issued that returns the number of triples, the concept shows up as the object. An estimation of other vocabularies referencing the concept can be obtained by examining the host part of the returned triple subject URIs. The average concept rank thus can be calculated by the number of those hosts that are different from the host where the source vocabulary is located, compared to all concepts defined in the vocabulary.
+
 <br/>
-Another idea might be to utilize dataset ranking algorithms which is discussed in [Delbru2010, Toupikov2009]. Just as the PageRank [Page1999] is used to assign a weight to "traditional" web pages, adaptions to this algorithms have been proposed to meet the needs of a semantic web. It has yet to be reviewed, if "resource ranking" algorithms can be used to gather knowledge about the "importance" (utilization) of a concept in a thesaurus.
+(Another idea might be to utilize dataset ranking algorithms which is discussed in [Delbru2010, Toupikov2009]. Just as the PageRank [Page1999] is used to assign a weight to "traditional" web pages, adaptions to this algorithms have been proposed to meet the needs of a semantic web. It has yet to be reviewed, if "resource ranking" algorithms can be used to gather knowledge about the "importance" (utilization) of a concept in a thesaurus.)
 |}
 
 == SKOS-specific criteria ==
