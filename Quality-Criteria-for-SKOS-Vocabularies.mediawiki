@@ -227,7 +227,7 @@ This category defines criteria that relate to specific design decisions of the S
 |The MARC List for Countries (http://id.loc.gov/vocabulary/countries.html) defines french labels for some but not all labels. Furthermore these french labels are all uppercase, while the other labels are lowercase.
 |-
 |'''Preliminary ideas on computation'''
-|Scan for all languages that appear in labels (prefLabel, altLabel, hiddenLabel) definitions of concepts. Compute the ratio of concepts that don't provide labels in all of the found languages to the total number of concepts.
+|Scan for all languages that appear in labels (prefLabel, altLabel, hiddenLabel) definitions of concepts. Compute the ratio of concepts that provide labels in all of the found languages to the total number of concepts.
 |}
 
 === VQC12: Ambiguous labeling ===
