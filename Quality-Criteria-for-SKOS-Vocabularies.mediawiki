@@ -261,8 +261,8 @@ http://purl.org/collections/nl/am/t-6081 defines skos:altLabel "streekvervoer" a
 |-
 |'''Preliminary ideas on computation'''
 |A method to analyze this criterion would be to run alignment algorithms on a vocabulary and see how many alignment proposals are obtained. This is at least an indicator for the connectedness of semantically related concepts. [Tordai2009] presents and evaluates three vocabulary alignment techniques that might be useful to compute this criterion. Another method of computation would be to use string metrics like [Levenshtein1965] or [Winkler1990] on the concept labels.
-
-In many cases it might be reasonable to add relations to the found concepts or think about merging them. However, findings based on this criterion will also include homonyms, thus no additional relations can and should be introduced.
+<p>
+In many cases it might be reasonable to add relations to the found concepts or think about merging them. However, findings based on this criterion will also include homonyms, thus no additional relations can and should be introduced.</p>
 |}
 
 === VQC14: Concept Redundancy ===
