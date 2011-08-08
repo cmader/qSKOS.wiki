@@ -204,17 +204,17 @@ This category defines criteria that relate to specific design decisions of the S
 
 == Labeling issues ==
 
-=== VQC10: No human-readable labels defined ===
+=== VQC10: Human readability ===
 
 {|
 |'''Description'''
-|To make the vocabulary more convenient for humans to use, classes (Concept, ConceptScheme, Collection) should be labeled using prefLabel or rdfs:label.
+|To make the vocabulary more convenient for humans to use, classes (Concept, ConceptScheme, Collection) should be labeled using e.g., prefLabel, altLabel, rdfs:label, dc:title.
 |-
 |'''Example'''
 |
 |-
 |'''Preliminary ideas on computation'''
-|Compute the ratio of labeled classes to all classes in the vocabulary.
+|Compute the ratio of labeled class instances to all instances in the vocabulary.
 |}
 
 === VQC11: Language coverage ===
@@ -249,7 +249,7 @@ http://www.afp-ifm-thesaurus.net/t-pro/Motto prefLabel and hiddenLabel identical
 
 In most cases thesauri are designed and created for use in a specific domain and/or use-case within that domain. Furthermore it is important, what process is used to create and extend the thesaurus.
 
-=== VQC13: Unconnected semantically related concepts ===
+=== VQC13: Unconnected (potentially) semantically related concepts ===
 
 {|
 |'''Description'''
@@ -261,6 +261,8 @@ http://purl.org/collections/nl/am/t-6081 defines skos:altLabel "streekvervoer" a
 |-
 |'''Preliminary ideas on computation'''
 |A method to analyze this criterion would be to run alignment algorithms on a vocabulary and see how many alignment proposals are obtained. This is at least an indicator for the connectedness of semantically related concepts. [Tordai2009] presents and evaluates three vocabulary alignment techniques that might be useful to compute this criterion. Another method of computation would be to use string metrics like [Levenshtein1965] or [Winkler1990] on the concept labels.
+
+In many cases it might be reasonable to add relations to the found concepts or think about merging them. However, findings based on this criterion will also include homonyms, thus no additional relations can and should be introduced.
 |}
 
 === VQC14: Concept Redundancy ===
