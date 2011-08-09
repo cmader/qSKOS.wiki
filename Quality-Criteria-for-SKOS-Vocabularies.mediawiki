@@ -208,7 +208,7 @@ This category defines criteria that relate to specific design decisions of the S
 
 {|
 |'''Description'''
-|To make the vocabulary more convenient for humans to use, classes (Concept, ConceptScheme, Collection) should be labeled using e.g., prefLabel, altLabel, rdfs:label, dc:title.
+|To make the vocabulary more convenient for humans to use, instances of SKOS classes (Concept, ConceptScheme, Collection) should be labeled using e.g., prefLabel, altLabel, rdfs:label, dc:title.
 |-
 |'''Example'''
 |
@@ -217,14 +217,29 @@ This category defines criteria that relate to specific design decisions of the S
 |Compute the ratio of labeled class instances to all instances in the vocabulary.
 |}
 
-=== VQC11: Language coverage ===
+=== VQC11: Multilinguality ===
+
+==== VQC11a: Language tag support ====
+
+{|
+|'''Description'''
+|Some controlled vocabularies define literals without language tag.
+|-
+|'''Example'''
+|The press contacts information dataset (http://data.southampton.ac.uk/dataset/pressinfo.html) defines labels for resources without stating the language.
+|-
+|'''Preliminary ideas on computation'''
+|Compute ratio of literals with language tags compared to those without language tags.
+|}
+
+==== VQC11b: Language coverage ====
 
 {|
 |'''Description'''
 |Some concepts in a thesaurus are labeled in only one language, some in multiple languages. It may be desirable to have each concept labeled in each of the languages that also are used on the other concepts. So a quality criterion might be the completeness of language coverage throughout all concepts. Furthermore, for natural language texts like labels and documentation properties, a spell check could be performed. Some controlled vocabularies put concept labels or descriptions in all uppercase/lowercase which might also be regarded as quality issue.
 |-
 |'''Example'''
-|The MARC List for Countries (http://id.loc.gov/vocabulary/countries.html) defines french labels for some but not all labels. Furthermore these french labels are all uppercase, while the other labels are lowercase.
+|The MARC List for Countries (http://id.loc.gov/vocabulary/countries.html) defines french labels for some but not all labels.
 |-
 |'''Preliminary ideas on computation'''
 |Scan for all languages that appear in labels (prefLabel, altLabel, hiddenLabel) definitions of concepts. Compute the ratio of concepts that provide labels in all of the found languages to the total number of concepts.
