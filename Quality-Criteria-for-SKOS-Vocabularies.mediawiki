@@ -223,7 +223,7 @@ This category defines criteria that relate to specific design decisions of the S
 
 {|
 |'''Description'''
-|Some controlled vocabularies contain literals in natural language, but without language information.
+|Some controlled vocabularies contain literals in natural language, but without information what language has actually been used.
 |-
 |'''Example'''
 |The network ontology defines a prefLabel of the resource http://river.styx.org/network#AddressFamilies that has no language information. Furthermore, the press contacts information dataset (http://data.southampton.ac.uk/dataset/pressinfo.html) defines labels for resources without stating the language.
