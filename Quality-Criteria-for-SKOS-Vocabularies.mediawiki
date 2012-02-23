@@ -36,11 +36,12 @@ The vocabulary quality criteria (VQC) defined in the following sections should b
 
 SKOS is based on RDF, which is a graph-based data model. Therefore we can concentrate on the vocabulary's graph-based structure for assessing the quality of SKOS vocabularies and apply graph- and network-analysis techniques.
 
-=== VQC1: Relative number of loose concepts ===
+=== VQC1: Relative Number of Loose Concepts ===
 
 {|
 |'''Description'''
-|A loose concept is a concept whose representing vertex has degree 0, taking into account both incoming and outgoing edges. It is thus not connected to any other resource, lacking valuable context information. A controlled vocabulary that contains many loose concepts is less usable for search and retrieval use cases, because, for example, no query expansion can be performed on search terms to find documents with similar content (e.g., containing synonyms of the search terms). However, loose concepts might be aligned with non SKOS-typed resources, giving a hint on the resource's meaning and are a starting point for further information on the resource.
+|
+A loose concept is a concept that is not connected to other resources using SKOS properties. It might have attached literals like e.g., labels, but is not connected to any other resource, lacking valuable context information. A controlled vocabulary that contains many loose concepts is less usable for search and retrieval use cases, because, for example, no hierarchical query expansion can be performed on search terms to find documents with more general content. However, loose concepts might be aligned with non SKOS-typed resources, giving a hint on the resource's meaning and are a starting point for further information on the resource.
 |-
 |'''Example'''
 |In the press contacts information dataset from the University of Southampton (http://data.southampton.ac.uk/dataset/pressinfo.html), SKOS concepts are defined but aren't linked to other resources using SKOS properties (e.g., http://id.southampton.ac.uk/pressinfo/subject/ActiveSourceSeismology). Similarly, the http://river.styx.org/network ontology defines the concept http://river.styx.org/network#AddressFamily, but doesn't link it using SKOS properties.
@@ -49,7 +50,7 @@ SKOS is based on RDF, which is a graph-based data model. Therefore we can concen
 |Compute the ratio of nodes with degree 0 in the graph to the total number of nodes. A lower ratio means a better vocabulary quality.
 |}
 
-=== VQC2: Weakly connected components ===
+=== VQC2: Weakly Connected Components ===
 
 {|
 |'''Description'''
@@ -59,17 +60,10 @@ SKOS is based on RDF, which is a graph-based data model. Therefore we can concen
 |The dmGeo vocabulary consists of 5 weakly connected components. It was available at http://www.dismarc.org but now seems to be offline. Weakly connected components can also be found in the LVAk thesaurus.
 |-
 |'''Preliminary ideas on computation'''
-|Graph libraries like igraph (http://igraph.sourceforge.net/) can be used to identify the number of weakly connected components. The SKOS RDF graph can be converted to, for example, pajek format which can directly be read by the igraph library. In a subsequent step the weakly connected components can be identified. The R syntax would be as follows:<br/>
-<code>
-g <- read.graph("skosgraph.net", format="pajek")
-components <- decompose.graph(g, mode="weak")
-length(components)
-</code>
-<br/>
-A well-known algorithm used for computation of this criterion is described in [Hopcroft1973]. In a controlled vocabulary it would be desirable to only have one "giant component" and no weakly connected components.
+|Several graph libraries can be used to identify the number of weakly connected components. A well-known algorithm used for computation of this criterion is described in [Hopcroft1973]. In a controlled vocabulary it would be desirable to only have one "giant component" and no weakly connected components.
 |}
 
-=== VQC3: Cyclic Relations ===
+=== VQC3: Cyclic Hierarchical Relations ===
 
 {|
 |'''Description'''
@@ -83,6 +77,48 @@ furthermore: http://dbpedia.org/resource/Category:Graphics_software broader http
 |Running a graph algorithm that finds all elementary cycles (Johnson, see related work) on the SKOS subgraph.
 |}
 
+== Structural Criteria ==
+
+=== VQC ST1: Redundant Associative Relations ===
+{|
+|'''Description'''
+|Two concepts are sibling, but also connected by an associative relation. In that context, the associative relation is not necessary. See ISO_DIS_25964-1, 11.3.2.2 
+|-
+|'''Example'''
+|-
+|'''Preliminary ideas on computation'''
+|}
+
+=== VQC ST2: Hierarchically And Associatively Related Concepts ===
+{|
+|'''Description'''
+|According to various thesaurus creation guidelines (Aitchison2000, Hedden2011), concepts should not be both hierarchically and associatively related. 
+|-
+|'''Example'''
+|-
+|'''Preliminary ideas on computation'''
+|}
+
+=== VQC ST3: Unidirectionally Related Concepts ===
+{|
+|'''Description'''
+|Reciprocal relations (e.g., broader/narrower, related) should be included in the controlled vocabularies to, e.g., to achieve better search results using SPARQL in systems without reasoner support.
+|-
+|'''Example'''
+|-
+|'''Preliminary ideas on computation'''
+|}
+
+=== VQC ST4: Solely Transitively Related Concepts ===
+{|
+|'''Description'''
+|skos:broaderTransitive and skos:narrowerTransitive are, according to the SKOS reference document, "not used to make assertions", so they should not be the only relations hierarchically relating two concepts.
+|-
+|'''Example'''
+|-
+|'''Preliminary ideas on computation'''
+|}
+
 == Linked Data specific criteria ==
 
 When publishing Linked Data, it is important to respect the following "rules" (also see http://www.w3.org/DesignIssues/LinkedData.html):
@@ -92,8 +128,7 @@ When publishing Linked Data, it is important to respect the following "rules" (a
 
 The criteria introduced in this section provide computable metrics for measuring data linkage.
 
-=== VQC4: Degree of external links ===
-
+=== VQC4: Concept External Link Average ===
 {|
 |'''Description'''
 |SKOS concepts can define links to other concepts within one and the same vocabulary, to concepts in other vocabularies, or to external resources on the Web. These external links are essential to, for example,
@@ -122,7 +157,7 @@ The criteria introduced in this section provide computable metrics for measuring
 |Write a script that dereferences all URIs in the serialized RDF; compute ratio of dereferencable URIs to non-dereferencable URIs
 |}
 
-=== VQC6: Concept Rank ===
+=== VQC6: Average Concept In-degree ===
 
 {|
 |'''Description'''
@@ -151,11 +186,21 @@ For each concept defined in the vocabulary, a sparql query (against, e.g. the Si
 </p>
 |}
 
+=== VQC LD2: HTTP URI Scheme Violation ===
+{|
+|'''Description'''
+|URIs should be dereferencable. C. Bizer, How to Publish Linked Data on the Web: "In the context of Linked Data, we restrict ourselves to using HTTP URIs only and avoid other URI schemes such as URNs and DOIs."
+|-
+|'''Example'''
+|-
+|'''Preliminary ideas on computation'''
+|}
+
 == SKOS-specific criteria ==
 
 This category defines criteria that relate to specific design decisions of the SKOS ontology.
 
-=== VQC7: SKOS ontology consistency ===
+=== VQC7: Illegal SKOS Terms ===
 
 {|
 |'''Description'''
@@ -168,20 +213,30 @@ This category defines criteria that relate to specific design decisions of the S
 |Check all used SKOS terms of the vocabulary for their appearance in the SKOS standard document.
 |}
 
-=== VQC8: SKOS semantic consistency ===
+=== VQC8a: Associative vs. Hierarchical Relation Clashes ===
 
 {|
 |'''Description'''
-|The [http://www.w3.org/TR/skos-reference/ SKOS reference] mentions some consistency criteria that must not be violated in order to comply with the SKOS data model and design guidelines. So compliance to the SKOS reference constitutes a quality criterion.
+|Covers condition S27 from the SKOS reference document, that has not been defined formally.
 |-
 |'''Example'''
 |-
 |'''Preliminary ideas on computation'''
-|Use existing SKOS validators (http://www.w3.org/2004/02/skos/validation) to check SKOS consistency.
+|Use existing SKOS validators (e.g., the poolparty validator) to check SKOS consistency or reimplement in the form of a SPARQL query.
+|}
+
+=== VQC8b: Exact vs. Associative and Hierarchical Mapping Clashes ===
+{|
+|'''Description'''
+|Covers condition S46 from the SKOS reference document, that has not been defined formally.
+|-
+|'''Example'''
+|-
+|'''Preliminary ideas on computation'''
+|Use existing SKOS validators (e.g., the poolparty validator) to check SKOS consistency or reimplement in the form of a SPARQL query.
 |}
 
 === VQC9: Deprecated property usage ===
-
 {|
 |'''Description'''
 |According to appendix D of the SKOS reference, the following properties have been removed from the current SKOS vocabulary version:
@@ -202,6 +257,28 @@ This category defines criteria that relate to specific design decisions of the S
 |Compute ratio of deprecated properties to total properties.
 |}
 
+=== VQC S1: Omitted Top Concepts ===
+{|
+|'''Description'''
+|A vocabulary should provide "entry points" to the data to provide “efficient access” (SKOS primer) and guidance for human users.
+|-
+|'''Example'''
+|-
+|'''Preliminary ideas on computation'''
+|SPARQL query.
+|}
+
+=== VQC S2: Top Concepts Having Broader Concepts ===
+{|
+|'''Description'''
+|Concepts "internal to the tree" should not be indicated as top concepts, as pointed out in [Allemang2011].
+|-
+|'''Example'''
+|-
+|'''Preliminary ideas on computation'''
+|SPARQL query.
+|}
+
 == Labeling issues ==
 
 === VQC10: Human readability ===
@@ -217,9 +294,7 @@ This category defines criteria that relate to specific design decisions of the S
 |Compute the ratio of labeled class instances to all instances in the vocabulary.
 |}
 
-=== VQC11: Multilinguality ===
-
-==== VQC11a: Language tag support ====
+=== VQC11a: Language tag support ===
 
 {|
 |'''Description'''
@@ -232,7 +307,7 @@ This category defines criteria that relate to specific design decisions of the S
 |Identifiy properties whose intended range is a string literal with natural language content that commonly occur in SKOS vocabularies. Among all triples containing these properties, compute the ratio of literals with language tags compared to those without language tags.
 |}
 
-==== VQC11b: Language coverage ====
+=== VQC11b: Concepts With Incomplete Language Coverage ===
 
 {|
 |'''Description'''
@@ -280,19 +355,6 @@ http://purl.org/collections/nl/am/t-6081 defines skos:altLabel "streekvervoer" a
 In many cases it might be reasonable to add relations to the found concepts or think about merging them. However, findings based on this criterion will also include homonyms, thus no additional relations can and should be introduced.</p>
 |}
 
-=== VQC14: Concept Redundancy ===
-
-{|
-|'''Description'''
-|The degree of term pre-combination is among the things that may be discussed controversially between the creator(s) and user(s) of controlled vocabularies. Imagine a thesaurus containing the concepts labeled "strategy", "alliance" and "strategic alliance". Should all three concepts be contained in the thesaurus or are some of them redundant? In this example, suppose a concept A skos:broader "strategy" and A skos:broader "alliance" but not A skos:broader "strategic alliance". The thesaurus contributors would have to decide, which of the broader concepts should be used and which might me eliminated.
-|-
-|'''Example'''
-|The Library of Congress Subject Headings defines Concepts labeled (skos:prefLabel) "History--Philosophy" (http://id.loc.gov/authorities/sh85061223#concept), "History" (http://id.loc.gov/authorities/sh85061212#concept) and "Philosophy" (http://id.loc.gov/authorities/sh85100849#concept) that are not related to one another. However, a concept with the skos:prefLabel "Church history--Philosophy" is has only a relation (skos:broader) to "History--Philosophy", not to "Philosophy" or "History".
-|-
-|'''Preliminary ideas on computation'''
-|Pre-combined terms in the vocabulary could also be found by employing a similarity search on the concept's labels. So, in the example above, it should be possible to measure the number of concepts related to the stand-alone concepts and those that are related to the precombined concept.
-|}
-
 === VQC15: Concept documentation coverage ===
 
 {|
@@ -304,44 +366,6 @@ In many cases it might be reasonable to add relations to the found concepts or t
 |-
 |'''Preliminary ideas on computation'''
 |Compute average documentation property coverage of the defined/referenced SKOS concepts.
-|}
-
-= Other Vocabulary Properties =
-
-== Structural Properties ==
-
-=== VP1: Redundant Relationships ===
-
-{|
-|'''Description'''
-|Using SKOS data can be represented in different ways, containing the same information. One example are the broader and narrower properties which are inverse properties. If a triple sets two concepts A and B into relation by stating A skos:broader B, the same information can be expressed using B skos:narrower A. Usage of the properties hasTopConcept vs. topConceptOf is a very similar case. We can learn from the SKOS reference document that additional triples can be infered from existing information, hence a vocabulary can form a lean graph with only the minimum relations between the resources or, on the other hand, contains all possible triples that can be infered. This is especially important for SPARQL queries when it is, for example, not clear if skos:broaderTransitive can be used.
-|-
-|'''Example'''
-|A broader B, B broader C, A broader C but not A broaderTransitive B and B broaderTransitive C
-|-
-|'''Preliminary ideas on computation'''
-|Create both a 'deflated' and 'inflated' version of the vocabulary, i.e. a version containing a minimum set of edges (i.e. SKOS relations) and a version that contains all edges that can be infered from the minimum set. Based on the cardinality of the edge set of all three graphs (deflated, inflated, and the original graph) it can be calculated where between the two extremes the original graph is situated.
-|}
-
-=== VP2: Property Partition Coverage ===
-
-{|
-|'''Description'''
-|According to the SKOS reference documentation, the set of SKOS properties can be partitioned into subsets regarding the type of the expressed information:
-*concept schemes
-*lexical labels
-*notations
-*documentation
-*semantic relations
-*collections
-*mappings
-Depending on the intended use case(s) of the vocabulary, the distribution of properties among the subsets listed above varies. For example, to keep vocabularies readable for human beings, it would be desirable to have a high percentage of properties in the "lexical labels" or "documentation" subsets whereas taxonomies and thesauri would need a good coverage of semantic relations and mappings.
-|-
-|'''Example'''
-|Library of Congress Thesaurus for Graphic Materials offers a high coverage of documentation properties
-|-
-|'''Preliminary ideas on computation'''
-|Identify use cases and assign weights to each subset defined above. Depending on the properties distribution among the subsets and taking into account the weights, it is possible to identify the best-matching use case for the vocabulary.
 |}
 
 = Thesaurus Dataset =
@@ -362,6 +386,7 @@ The above-mentioned vocabulary quality criteria are the result of a first, manua
 * [http://river.styx.org/network Ontology for Representing Network Entities]
 * [http://purl.org/collections/nl/am/am-thesaurus.ttl Thesaurus of the Amsterdam Museum], viewable [http://semanticweb.cs.vu.nl/europeana/browse/list_graph?graph=http://purl.org/collections/nl/am/am-thesaurus.ttl here]
 * [http://id.loc.gov/download/ Library of Congress Subject Headings (LCSH)]
+* PoolParty SKOS thesaurus consistency checker [http://demo.semantic-web.at:8080/SkosServices/check]
 
 = Related Work =
 
@@ -376,3 +401,5 @@ Lots of work has already been performed in the domain of data quality, but there
 * Vladimir I. Levenshtein, Binary codes capable of correcting deletions, insertions, and reversals. In: Doklady Akademii Nauk SSSR. 163, Nr. 4, 1965, pp 845–848
 * Winkler, W. E. (1990), String Comparator Metrics and Enhanced Decision Rules in the Fellegi-Sunter Model of Record Linkage, Proceedings of the Section on Survey Research Methods (American Statistical Association), pp. 354-359
 * Hopcroft, J.; Tarjan, R. (1973), Efficient algorithms for graph manipulation, Communications of the ACM 16: pp. 372–378
+* Aitchison, J. (2000), Thesaurus construction and use: a practical manual, ASLIB 2000  
+* Hedden, H. (2011), The Accidential Taxonomist, Palgrave Macmillan 2011
