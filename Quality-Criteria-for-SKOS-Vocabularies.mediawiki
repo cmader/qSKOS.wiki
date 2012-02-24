@@ -22,6 +22,7 @@ The purpose of this wiki page in this context is to (i) collect ideas for SKOS v
 
 In order to address the problems outlined above, we define a number of computable criteria that make an assertion about the "quality" of a given vocabulary. For each criterion, we give a real-world example and preliminary ideas on how to compute a quality value. We grouped these criteria into:
 * '''Graph-based criteria''': quality issues that can be derived from the graph-based nature of SKOS vocabularies
+* '''Structural Criteria''': quality issues arising from missing or misplaced relations between concepts
 * '''Linked Data specific criteria''': quality issues that can be derived from the Linked-Data approach of organizing data on the Web
 * '''SKOS-specific criteria''': quality issues that can be derived from the formal SKOS specification
 * '''Domain-specific / other criteria ''': issues that are important for using vocabularies in a certain domain and other criteria that cannot be classified into one of the previous categories
@@ -85,8 +86,10 @@ furthermore: http://dbpedia.org/resource/Category:Graphics_software broader http
 |Two concepts are sibling, but also connected by an associative relation. In that context, the associative relation is not necessary. See ISO_DIS_25964-1, 11.3.2.2 
 |-
 |'''Example'''
+|
 |-
 |'''Preliminary ideas on computation'''
+|
 |}
 
 === VQC ST2: Hierarchically And Associatively Related Concepts ===
@@ -95,8 +98,10 @@ furthermore: http://dbpedia.org/resource/Category:Graphics_software broader http
 |According to various thesaurus creation guidelines (Aitchison2000, Hedden2011), concepts should not be both hierarchically and associatively related. 
 |-
 |'''Example'''
+|
 |-
 |'''Preliminary ideas on computation'''
+|
 |}
 
 === VQC ST3: Unidirectionally Related Concepts ===
@@ -105,8 +110,10 @@ furthermore: http://dbpedia.org/resource/Category:Graphics_software broader http
 |Reciprocal relations (e.g., broader/narrower, related) should be included in the controlled vocabularies to, e.g., to achieve better search results using SPARQL in systems without reasoner support.
 |-
 |'''Example'''
+|
 |-
 |'''Preliminary ideas on computation'''
+|
 |}
 
 === VQC ST4: Solely Transitively Related Concepts ===
@@ -115,8 +122,10 @@ furthermore: http://dbpedia.org/resource/Category:Graphics_software broader http
 |skos:broaderTransitive and skos:narrowerTransitive are, according to the SKOS reference document, "not used to make assertions", so they should not be the only relations hierarchically relating two concepts.
 |-
 |'''Example'''
+|
 |-
 |'''Preliminary ideas on computation'''
+|
 |}
 
 == Linked Data specific criteria ==
@@ -192,8 +201,10 @@ For each concept defined in the vocabulary, a sparql query (against, e.g. the Si
 |URIs should be dereferencable. C. Bizer, How to Publish Linked Data on the Web: "In the context of Linked Data, we restrict ourselves to using HTTP URIs only and avoid other URI schemes such as URNs and DOIs."
 |-
 |'''Example'''
+|
 |-
 |'''Preliminary ideas on computation'''
+|
 |}
 
 == SKOS-specific criteria ==
@@ -220,6 +231,7 @@ This category defines criteria that relate to specific design decisions of the S
 |Covers condition S27 from the SKOS reference document, that has not been defined formally.
 |-
 |'''Example'''
+|
 |-
 |'''Preliminary ideas on computation'''
 |Use existing SKOS validators (e.g., the poolparty validator) to check SKOS consistency or reimplement in the form of a SPARQL query.
@@ -231,6 +243,7 @@ This category defines criteria that relate to specific design decisions of the S
 |Covers condition S46 from the SKOS reference document, that has not been defined formally.
 |-
 |'''Example'''
+|
 |-
 |'''Preliminary ideas on computation'''
 |Use existing SKOS validators (e.g., the poolparty validator) to check SKOS consistency or reimplement in the form of a SPARQL query.
@@ -263,6 +276,7 @@ This category defines criteria that relate to specific design decisions of the S
 |A vocabulary should provide "entry points" to the data to provide “efficient access” (SKOS primer) and guidance for human users.
 |-
 |'''Example'''
+|
 |-
 |'''Preliminary ideas on computation'''
 |SPARQL query.
@@ -274,6 +288,7 @@ This category defines criteria that relate to specific design decisions of the S
 |Concepts "internal to the tree" should not be indicated as top concepts, as pointed out in [Allemang2011].
 |-
 |'''Example'''
+|
 |-
 |'''Preliminary ideas on computation'''
 |SPARQL query.
