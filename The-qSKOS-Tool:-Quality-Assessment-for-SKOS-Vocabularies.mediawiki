@@ -2,34 +2,35 @@
 
 Controlled vocabularies are a widely-used tool (e.g., in libraries or as taxonomies in scientific research) to structure and organize information. Thesauri, for example, define standard terms and the relations among them in a specific domain. Their value lies in providing a model of an area of knowledge that can be used, e.g., to index documents for information retrieval. Several standards exist for expressing controlled vocabularies but with the wide adoption of the Linked Data concept, the Web-based SKOS data model has become the choice of many contributors who want to integrate their controlled vocabularies into an interconnected Web of Data.
 
-We are investigating whether or not it is possible and useful to measure the quality of SKOS vocabularies and, most importantly, how this could be achieved. We propose a set of quality criteria that can lead to the development of computable metrics that indicate the quality of controlled vocabularies on the Web. Given the growing number of SKOS vocabularies, we believe that such metrics could complement the intellectual quality assessment process domain experts must pass through when choosing vocabularies from the Web.
+We are investigating whether or not it is possible and useful to measure the quality of SKOS vocabularies and, most importantly, how this could be achieved. We propose a set of quality issues that can lead to the development of computable metrics that indicate the quality of controlled vocabularies on the Web. Given the growing number of SKOS vocabularies, we believe that such metrics could complement the intellectual quality assessment process domain experts must pass through when choosing vocabularies from the Web.
 
 = Motivation =
 
 Many different SKOS vocabularies have been published on the Web and it gets increasingly difficult to find the "right one" to adopt or reuse. Vocabulary development is a complex process that relies on expert knowledge from possibly various domains and takes into account specific use cases, user groups and different views of the world. Furthermore, different thesauri may be created and maintained by unequally skilled thesaurus managers, rely on consortium decisions, or may be created collaboratively. As a result, many vocabularies with varying "quality" are available on the Web today.
 
-The goal of this study is to determine what "quality" means in the context of controlled vocabularies and how automated mechanisms can assist experts in determining quality issues. From a Linked Data point of view, it might, for instance, be important that vocabularies don't form isolated "islands" but are linked with other resources on the Web. From an organizational point of view, the possibility to formulate inter-domain queries might be a quality criterion.
+The goal of this study is to determine what "quality" means in the context of controlled vocabularies and how automated mechanisms can assist experts in determining quality issues. From a Linked Data point of view, it might, for instance, be important that vocabularies don't form isolated "islands" but are linked with other resources on the Web. From an organizational point of view, hindrance in formulating inter-domain queries constitutes a quality issue.
 
-An analysis of existing Web vocabularies against a well-defined set of quality criteria could be a valuable input for organizations that need to decide on the adoption of vocabularies but also an important feedback-mechanism for vocabulary developers. We believe that thesaurus quality assessment is important
+An analysis of existing Web vocabularies against a well-defined set of quality issues could be a valuable input for organizations that need to decide on the adoption of vocabularies but also an important feedback-mechanism for vocabulary developers. We believe that thesaurus quality assessment is important
 * for the vocabulary creator(s) to detect mistakes/areas of disagreement
 * for contributors to the LOD cloud to find suitable vocabularies
 * to increase Linked Data cohesion
 * to achieve better results in search/retrieval scenarios
 
-The purpose of this wiki page in this context is to (i) collect ideas for SKOS vocabulary quality criteria and (ii) get community feedback on the so far collected criteria.
+The purpose of this wiki page in this context is to
+* present the already identified quality issues and how they are implemented by the qSKOS tool
+* collect ideas for other quality issues, complementing our current list
+* get community feedback on the qualit issues collected so far, e.g., if and how they influence the interaction with vocabularies or how they lead to improvements
 
 = Methodology =
 
-In order to address the problems outlined above, we define a number of computable criteria that make an assertion about the "quality" of a given vocabulary. For each criterion, we give a real-world example and preliminary ideas on how to compute a quality value. We grouped these criteria into:
-* '''Graph-based criteria''': quality issues that can be derived from the graph-based nature of SKOS vocabularies
-* '''Structural Criteria''': quality issues arising from missing or misplaced relations between concepts
-* '''Linked Data specific criteria''': quality issues that can be derived from the Linked-Data approach of organizing data on the Web
-* '''SKOS-specific criteria''': quality issues that can be derived from the formal SKOS specification
-* '''Domain-specific / other criteria ''': issues that are important for using vocabularies in a certain domain and other criteria that cannot be classified into one of the previous categories
+In order to address the problems outlined above, we define a number of potential quality issues that, after human judgement, help to identify errors and misconceptions in a given vocabulary. For each issue, we give a real-world example and outline the actual implementation. We grouped these criteria into:
+* '''Labeling and Documentation Issues'''
+* '''Structural Issues''': quality issues that can be derived from the graph-based nature of SKOS vocabularies, such as missing or misplaced relations between concepts
+* '''Linked Data Specific Issues''': quality issues that can be derived from the Linked-Data approach of organizing data on the Web
 
-We also set up an inventory of existing SKOS vocabularies we want to include in our analysis. Our goal is to analyze these vocabularies against our criteria.
+We also set up a [https://github.com/cmader/qSKOS-data github repository] containing the set of SKOS vocabularies we have already tested against the identified issues. The dataset is expected to grow as qSKOS development proceeds.
 
-= Quality Criteria =
+= Quality Issues =
 
 The vocabulary quality criteria (VQC) defined in the following sections should be applicable to any SKOS vocabulary. Some of the criteria are taken from already existing research (see section "Related Work"). Others reflect our thoughts when investigating real-world thesauri (see section "Thesaurus Dataset").
 
