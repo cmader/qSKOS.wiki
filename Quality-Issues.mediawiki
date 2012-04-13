@@ -1,37 +1,3 @@
-= Introduction =
-
-Controlled vocabularies are a widely-used tool (e.g., in libraries or as taxonomies in scientific research) to structure and organize information. Thesauri, for example, define standard terms and the relations among them in a specific domain. Their value lies in providing a model of an area of knowledge that can be used, e.g., to index documents for information retrieval. Several standards exist for expressing controlled vocabularies but with the wide adoption of the Linked Data concept, the Web-based SKOS data model has become the choice of many contributors who want to integrate their controlled vocabularies into an interconnected Web of Data.
-
-We are investigating whether or not it is possible and useful to measure the quality of SKOS vocabularies and, most importantly, how this could be achieved. We propose a set of quality issues that can lead to the development of computable metrics that indicate the quality of controlled vocabularies on the Web. Given the growing number of SKOS vocabularies, we believe that such metrics could complement the intellectual quality assessment process domain experts must pass through when choosing vocabularies from the Web.
-
-= Motivation =
-
-Many different SKOS vocabularies have been published on the Web and it gets increasingly difficult to find the "right one" to adopt or reuse. Vocabulary development is a complex process that relies on expert knowledge from possibly various domains and takes into account specific use cases, user groups and different views of the world. Furthermore, different thesauri may be created and maintained by unequally skilled thesaurus managers, rely on consortium decisions, or may be created collaboratively. As a result, many vocabularies with varying "quality" are available on the Web today.
-
-The goal of this study is to determine what "quality" means in the context of controlled vocabularies and how automated mechanisms can assist experts in determining quality issues. From a Linked Data point of view, it might, for instance, be important that vocabularies don't form isolated "islands" but are linked with other resources on the Web. From an organizational point of view, hindrance in formulating inter-domain queries constitutes a quality issue.
-
-An analysis of existing Web vocabularies against a well-defined set of quality issues could be a valuable input for organizations that need to decide on the adoption of vocabularies but also an important feedback-mechanism for vocabulary developers. We believe that thesaurus quality assessment is important
-* for the vocabulary creator(s) to detect mistakes/areas of disagreement
-* for contributors to the LOD cloud to find suitable vocabularies
-* to increase Linked Data cohesion
-* to achieve better results in search/retrieval scenarios
-
-The purpose of this wiki page in this context is to
-* present the already identified quality issues and how they are implemented by the qSKOS tool
-* collect ideas for other quality issues, complementing our current list
-* get community feedback on the qualit issues collected so far, e.g., if and how they influence the interaction with vocabularies or how they lead to improvements
-
-= Methodology =
-
-In order to address the problems outlined above, we define a number of potential quality issues that, after human judgement, help to identify errors and misconceptions in a given vocabulary. For each issue, we give a real-world example and outline the actual implementation. We grouped these criteria into:
-* '''Labeling and Documentation Issues'''
-* '''Structural Issues''': quality issues that can be derived from the graph-based nature of SKOS vocabularies, such as missing or misplaced relations between concepts
-* '''Linked Data Specific Issues''': quality issues that can be derived from the Linked-Data approach of organizing data on the Web
-
-We also set up a [https://github.com/cmader/qSKOS-data github repository] containing the set of SKOS vocabularies we have already tested against the identified issues. The dataset is expected to grow as qSKOS development proceeds.
-
-= Quality Issues =
-
 The vocabulary quality criteria (VQC) defined in the following sections should be applicable to any SKOS vocabulary. Some of the criteria are taken from already existing research (see section "Related Work"). Others reflect our thoughts when investigating real-world thesauri (see section "Thesaurus Dataset").
 
 == Graph-based Criteria ==
@@ -383,39 +349,3 @@ In many cases it might be reasonable to add relations to the found concepts or t
 |'''Preliminary ideas on computation'''
 |Compute average documentation property coverage of the defined/referenced SKOS concepts.
 |}
-
-= Thesaurus Dataset =
-
-The above-mentioned vocabulary quality criteria are the result of a first, manual analysis of the following SKOS vocabularies:
-
-* [http://data.southampton.ac.uk/dataset/pressinfo.html University of Southampton, Press contacts information dataset] and [http://data.southampton.ac.uk/dataset/jacs.html JACS codes]
-* [http://data.nytimes.com/ The New York Times people vocabulary]
-* [http://wiki.dbpedia.org/Downloads Dbpedia categories]
-* [http://www.dismarc.org/ The dmGeo vocabulary from the dismarc project]
-* [http://metadataregistry.org/vocabulary/show/id/15.rdf NSDL Registry Agents Vocabulary]
-* [http://id.loc.gov/vocabulary/graphicMaterials.html Library of Congress (LOC) Thesaurus for Graphic Materials]
-* [http://id.loc.gov/vocabulary/countries.html LOC MARC List for Countries]
-* [http://vocabularyserver.com/emergencias/ Microtesauro en Prevención y atención de emergencias de Bogotá]
-* [http://www.afp-ifm-thesaurus.net/PoolParty/wiki?project=urn:uuid:1D75D6DA-8AF6-0001-10F1-127D1B40A620 Arbeitsstelle für Provenienzrecherche-forschung]
-* LVAk Thesaurus of the Austrian Armed Forces (not published yet)
-* [http://lod.geospecies.org/kingdoms/Af.xhtml Geospecies Knowledge Base]
-* [http://river.styx.org/network Ontology for Representing Network Entities]
-* [http://purl.org/collections/nl/am/am-thesaurus.ttl Thesaurus of the Amsterdam Museum], viewable [http://semanticweb.cs.vu.nl/europeana/browse/list_graph?graph=http://purl.org/collections/nl/am/am-thesaurus.ttl here]
-* [http://id.loc.gov/download/ Library of Congress Subject Headings (LCSH)]
-* PoolParty SKOS thesaurus consistency checker [http://demo.semantic-web.at:8080/SkosServices/check]
-
-= Related Work =
-
-Lots of work has already been performed in the domain of data quality, but there seems to be hardly any work dealing explicitly with vocabulary quality.
-* This page is thematically related to the work of Annika Flemming, who published [http://sourceforge.net/apps/mediawiki/trdf/index.php?title=Quality_Criteria_for_Linked_Data_sources Quality Criteria for Linked Data sources]. Please also see the [http://lists.w3.org/Archives/Public/public-lod/2010Dec/0089.html original thread] on the LOD mailing list.
-* Soergel, Thesauri in Digital Libraries, JCDL 2003
-* Donald B. Johnson, Finding All the Elementary Circuits of a Directed Graph. SIAM Journal on Computing. Volumne 4, Nr. 1 (1975), pp. 77-84
-* Delbru et. al., Hierarchical Link Analysis for Ranking Web Data, ESWC 2010
-* Toupikov et. al., DING! Dataset Ranking using Formal Descriptions, LDOW 2009
-* Page et. al., The PageRank Citation Ranking: Bringing Order to the Web., Stanford InfoLab 1999
-* Tordai et. al., Combining Vocabulary Alignment Techniques, K-CAP 2009
-* Vladimir I. Levenshtein, Binary codes capable of correcting deletions, insertions, and reversals. In: Doklady Akademii Nauk SSSR. 163, Nr. 4, 1965, pp 845–848
-* Winkler, W. E. (1990), String Comparator Metrics and Enhanced Decision Rules in the Fellegi-Sunter Model of Record Linkage, Proceedings of the Section on Survey Research Methods (American Statistical Association), pp. 354-359
-* Hopcroft, J.; Tarjan, R. (1973), Efficient algorithms for graph manipulation, Communications of the ACM 16: pp. 372–378
-* Aitchison, J. (2000), Thesaurus construction and use: a practical manual, ASLIB 2000  
-* Hedden, H. (2011), The Accidential Taxonomist, Palgrave Macmillan 2011
