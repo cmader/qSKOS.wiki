@@ -1,4 +1,87 @@
-The vocabulary quality issues defined in the following sections should be applicable to any SKOS vocabulary. Some of the issues are taken from already existing research (see section "Related Work"). Others reflect our thoughts when investigating real-world thesauri (see section "Thesaurus Dataset").
+The vocabulary quality issues defined in the following sections should be applicable to any SKOS vocabulary. Some of the issues are taken from already existing research (see section "Related Work"). Others reflect our thoughts when investigating real-world thesauri (see the [https://github.com/cmader/qSKOS-data data repository]).
+
+== Labeling and Documentation Issues ==
+
+=== Missing Labels ===
+
+{|
+|'''Description'''
+|To make the vocabulary more convenient for humans to use, instances of SKOS classes (Concept, ConceptScheme, Collection) should be labeled using e.g., prefLabel, altLabel, rdfs:label, dc:title.
+|-
+|'''Example'''
+|
+|-
+|'''Preliminary ideas on computation'''
+|Compute the ratio of labeled class instances to all instances in the vocabulary.
+|}
+
+=== Omitted or Invalid Language ===
+
+{|
+|'''Description'''
+|Some controlled vocabularies contain literals in natural language, but without information what language has actually been used. Language tags might also not conform to language standards, such as RFC 3066.
+|-
+|'''Example'''
+|The network ontology defines a prefLabel of the resource http://river.styx.org/network#AddressFamilies that has no language information. Furthermore, the press contacts information dataset (http://data.southampton.ac.uk/dataset/pressinfo.html) defines labels for resources without stating the language.
+|-
+|'''Implementation'''
+|Iteration over all triples in the vocabulary that have a predicate which is a (subclass of) rdfs:label or skos:note.
+|}
+
+=== Incomplete Language Coverage ===
+
+{|
+|'''Description'''
+|Some concepts in a thesaurus are labeled in only one language, some in multiple languages. It may be desirable to have each concept labeled in each of the languages that also are used on the other concepts. So a quality issue might be the incompleteness of language coverage throughout all concepts. 
+|-
+|'''Example'''
+|The MARC List for Countries (http://id.loc.gov/vocabulary/countries.html) defines french labels for some but not all labels.
+|-
+|'''Implementation'''
+|Iteration over all concepts in the vocabulary and creation of a global set of language tags appearing in the vocabulary. In a second iteration, each concept having a set of language tags that is not equal to the global language tag set is returned.
+|}
+
+=== Disjoint Labels Violation ===
+
+{|
+|'''Description'''
+|According to the SKOS-Reference, section 5.4 (Integrity Conditions) prefLabel, altLabel and hiddenLabel are pairwise disjoint properties. However, there are numerous vocabularies violating this definition.
+|-
+|'''Example'''
+|http://www.afp-ifm-thesaurus.net/t-pro/Merkzeichen prefLabel and altLabel identical (marques@fr)
+http://lod.geospecies.org/kingdoms/Af?format=rdf prefLabel and altLabel identical (Bacteria)
+http://www.afp-ifm-thesaurus.net/t-pro/Motto prefLabel and hiddenLabel identical (motto@de)	
+|-
+|'''Implementation'''
+|Iteration over all triples in the vocabulary and filter for subjects that have identical values for their skos:prefLabel, skos:altLabel and skos:hiddenLabel triples.
+|}
+
+=== Undocumented Concepts ===
+
+{|
+|'''Description'''
+|The SKOS "standard" defines a number of properties useful for documenting the meaning of the concepts in a thesaurus ([http://www.w3.org/TR/skos-reference/#notes section 7]) also in a human-readable form. Intense use of these properties leads to a well-documented thesaurus which should also improve its quality.
+|-
+|'''Example'''
+|Library of Congress Thesaurus for Graphic Materials offers a high coverage of documentation properties
+|-
+|'''Implementation'''
+|Iteration over all concepts in the vocabulary and find those not using one of skos:note, skos:changeNote, skos:definition, skos:editorialNote, skos:example, skos:historyNote, or skos:scopeNote 
+|}
+
+=== Label Conflicts ===
+
+{|
+|'''Description'''
+|This is a generalization of a recommendation in the SKOS primer, that “no two concepts have the same preferred lexical label in a given language when they belong to the same concept scheme”. This could indicate missing disambiguation information and thus lead to problems in autocompletion application.
+|-
+|'''Example'''
+|In the concepts http://purl.org/collections/nl/am/t-8523 a skos:prefLabel is defined as "streekvervoer" ("local transport"). Another concept,
+http://purl.org/collections/nl/am/t-6081 defines skos:altLabel "streekvervoer" and skos:prefLabel "openbaar vervoer" ("public transport").
+|-
+|'''Implementation'''
+|Iteration over all authoritative concepts, collecting their respective labels. In a second pass, similarity of all possible label pairs is checkt by a similarity function. Concept labels with a similarity value below a given threshold, are considered conflicting and are returned. In the current implementation, the similarity function is string equality with a threshold equal to 1.
+|}
 
 == Graph-based Criteria ==
 
@@ -261,91 +344,3 @@ This category defines criteria that relate to specific design decisions of the S
 |SPARQL query.
 |}
 
-== Labeling issues ==
-
-=== VQC10: Human readability ===
-
-{|
-|'''Description'''
-|To make the vocabulary more convenient for humans to use, instances of SKOS classes (Concept, ConceptScheme, Collection) should be labeled using e.g., prefLabel, altLabel, rdfs:label, dc:title.
-|-
-|'''Example'''
-|
-|-
-|'''Preliminary ideas on computation'''
-|Compute the ratio of labeled class instances to all instances in the vocabulary.
-|}
-
-=== VQC11a: Language tag support ===
-
-{|
-|'''Description'''
-|Some controlled vocabularies contain literals in natural language, but without information what language has actually been used.
-|-
-|'''Example'''
-|The network ontology defines a prefLabel of the resource http://river.styx.org/network#AddressFamilies that has no language information. Furthermore, the press contacts information dataset (http://data.southampton.ac.uk/dataset/pressinfo.html) defines labels for resources without stating the language.
-|-
-|'''Preliminary ideas on computation'''
-|Identifiy properties whose intended range is a string literal with natural language content that commonly occur in SKOS vocabularies. Among all triples containing these properties, compute the ratio of literals with language tags compared to those without language tags.
-|}
-
-=== VQC11b: Concepts With Incomplete Language Coverage ===
-
-{|
-|'''Description'''
-|Some concepts in a thesaurus are labeled in only one language, some in multiple languages. It may be desirable to have each concept labeled in each of the languages that also are used on the other concepts. So a quality criterion might be the completeness of language coverage throughout all concepts. Furthermore, for natural language texts like labels and documentation properties, a spell check could be performed. Some controlled vocabularies put concept labels or descriptions in all uppercase/lowercase which might also be regarded as quality issue.
-|-
-|'''Example'''
-|The MARC List for Countries (http://id.loc.gov/vocabulary/countries.html) defines french labels for some but not all labels.
-|-
-|'''Preliminary ideas on computation'''
-|Scan for all languages that appear in labels (prefLabel, altLabel, hiddenLabel) definitions of concepts. Compute the ratio of concepts that provide labels in all of the found languages to the total number of concepts.
-|}
-
-=== VQC12: Ambiguous labeling ===
-
-{|
-|'''Description'''
-|According to the SKOS-Reference, section 5.4 (Integrity Conditions) prefLabel, altLabel and hiddenLabel are pairwise disjoint properties. However, there are numerous vocabularies violating this definition.
-|-
-|'''Example'''
-|http://www.afp-ifm-thesaurus.net/t-pro/Merkzeichen prefLabel and altLabel identical (marques@fr)
-http://lod.geospecies.org/kingdoms/Af?format=rdf prefLabel and altLabel identical (Bacteria)
-http://www.afp-ifm-thesaurus.net/t-pro/Motto prefLabel and hiddenLabel identical (motto@de)	
-|-
-|'''Preliminary ideas on computation'''
-|Compute the number of ambiguously labeled concepts and the ratio to the total number of concepts.
-|}
-
-== Domain-specific / other criteria ==
-
-In most cases thesauri are designed and created for use in a specific domain and/or use-case within that domain. Furthermore it is important, what process is used to create and extend the thesaurus.
-
-=== VQC13: Unconnected (potentially) semantically related concepts ===
-
-{|
-|'''Description'''
-|Concepts might exist multiple times in the same thesaurus but labeled differently and are not connected (using, e.g., owl:sameAs or any SKOS concept linkage property). A similarity comparison of the different concept's labels might reveal these duplicates. Such a search could also be utilized to get a hint on rejoining unconnected components. However, results will depend heavily on the used similarity metrics and threshold decision. Similarities might also be discovered when taking into account also the documentation properties of concepts. It would also be interesting to run these similarity tests over a couple of previously unconnected controlled vocabularies and create a similarity graph between them. 
-|-
-|'''Example'''
-|In the concepts http://purl.org/collections/nl/am/t-8523 a skos:prefLabel is defined as "streekvervoer" ("local transport"). Another concept,
-http://purl.org/collections/nl/am/t-6081 defines skos:altLabel "streekvervoer" and skos:prefLabel "openbaar vervoer" ("public transport"). However, these two concepts are not linked using any RDF property.
-|-
-|'''Preliminary ideas on computation'''
-|<p>A method to analyze this criterion would be to run alignment algorithms on a vocabulary and see how many alignment proposals are obtained. This is at least an indicator for the connectedness of semantically related concepts. [Tordai2009] presents and evaluates three vocabulary alignment techniques that might be useful to compute this criterion. Another method of computation would be to use string metrics like [Levenshtein1965] or [Winkler1990] on the concept labels.</p>
-<p>
-In many cases it might be reasonable to add relations to the found concepts or think about merging them. However, findings based on this criterion will also include homonyms, thus no additional relations can and should be introduced.</p>
-|}
-
-=== VQC15: Concept documentation coverage ===
-
-{|
-|'''Description'''
-|The SKOS "standard" defines a number of properties useful for documenting the meaning of the concepts in a thesaurus ([http://www.w3.org/TR/skos-reference/#notes section 7]) also in a human-readable form. Intense use of these properties leads to a well-documented thesaurus which should also improve its quality.
-|-
-|'''Example'''
-|Library of Congress Thesaurus for Graphic Materials offers a high coverage of documentation properties
-|-
-|'''Preliminary ideas on computation'''
-|Compute average documentation property coverage of the defined/referenced SKOS concepts.
-|}
