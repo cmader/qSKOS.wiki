@@ -1,4 +1,6 @@
 The vocabulary quality issues defined in the following sections should be applicable to any SKOS vocabulary. Some of the issues are taken from already existing research (see section "Related Work"). Others reflect our thoughts when investigating real-world thesauri (see the [https://github.com/cmader/qSKOS-data data repository]).
+If not stated otherwise, we treat the SKOS vocabularies as fully entailed RDFS graphs. We also enrich the vocabularies by entailment of owl:inverseOf properties as well as instances of owl:TransitiveProperty and
+owl:SymmetricProperty.
 
 == Labeling and Documentation Issues ==
 
@@ -83,25 +85,25 @@ http://purl.org/collections/nl/am/t-6081 defines skos:altLabel "streekvervoer" a
 |Iteration over all authoritative concepts, collecting their respective labels. In a second pass, similarity of all possible label pairs is checkt by a similarity function. Concept labels with a similarity value below a given threshold, are considered conflicting and are returned. In the current implementation, the similarity function is string equality with a threshold equal to 1.
 |}
 
-== Graph-based Criteria ==
+== Structural Issues ==
 
 SKOS is based on RDF, which is a graph-based data model. Therefore we can concentrate on the vocabulary's graph-based structure for assessing the quality of SKOS vocabularies and apply graph- and network-analysis techniques.
 
-=== VQC1: Relative Number of Loose Concepts ===
+=== Orphan Concepts ===
 
 {|
 |'''Description'''
 |
-A loose concept is a concept that is not connected to other resources using SKOS properties. It might have attached literals like e.g., labels, but is not connected to any other resource, lacking valuable context information. A controlled vocabulary that contains many loose concepts is less usable for search and retrieval use cases, because, for example, no hierarchical query expansion can be performed on search terms to find documents with more general content. However, loose concepts might be aligned with non SKOS-typed resources, giving a hint on the resource's meaning and are a starting point for further information on the resource.
+An orphan concept is a concept without any associative or hierarchical relations. It might have attached literals like e.g., labels, but is not connected to any other resource, lacking valuable context information. A controlled vocabulary that contains many orphan concepts is less usable for search and retrieval use cases, because, e.g., no hierarchical query expansion can be performed on search terms to find documents with more general content.
 |-
 |'''Example'''
 |In the press contacts information dataset from the University of Southampton (http://data.southampton.ac.uk/dataset/pressinfo.html), SKOS concepts are defined but aren't linked to other resources using SKOS properties (e.g., http://id.southampton.ac.uk/pressinfo/subject/ActiveSourceSeismology). Similarly, the http://river.styx.org/network ontology defines the concept http://river.styx.org/network#AddressFamily, but doesn't link it using SKOS properties.
 |-
-|'''Preliminary ideas on computation'''
-|Compute the ratio of nodes with degree 0 in the graph to the total number of nodes. A lower ratio means a better vocabulary quality.
+|'''Implementation'''
+|Iteration over all concepts in the vocabulary and returning that don't have associated resources using (subproperties of) skos:semanticRelation.
 |}
 
-=== VQC2: Weakly Connected Components ===
+=== Weakly Connected Components ===
 
 {|
 |'''Description'''
@@ -110,11 +112,11 @@ A loose concept is a concept that is not connected to other resources using SKOS
 |'''Example'''
 |The dmGeo vocabulary consists of 5 weakly connected components. It was available at http://www.dismarc.org but now seems to be offline. Weakly connected components can also be found in the LVAk thesaurus.
 |-
-|'''Preliminary ideas on computation'''
-|Several graph libraries can be used to identify the number of weakly connected components. A well-known algorithm used for computation of this criterion is described in [Hopcroft1973]. In a controlled vocabulary it would be desirable to only have one "giant component" and no weakly connected components.
+|'''Implementation'''
+|Creation of an undirected graph that includes all non-orphan concepts as nodes and all semantic relations as edges. [http://www.akira.ruc.dk/~keld/teaching/algoritmedesign_f03/Artikler/06/Hopcroft73.pdf Tarjan's algorithm] then finds and returns all weakly connected components.
 |}
 
-=== VQC3: Cyclic Hierarchical Relations ===
+=== Cyclic Hierarchical Relations ===
 
 {|
 |'''Description'''
@@ -124,13 +126,11 @@ A loose concept is a concept that is not connected to other resources using SKOS
 |dbpedia categories: http://dbpedia.org/resource/Category:Wikipedians_in_West_Virginia is related broader to itself. http://dbpedia.org/resource/Category:Republic_of_Macedonia broader http://dbpedia.org/resource/Category:Macedonia broader http://dbpedia.org/resource/Category:Geography_of_the_Republic_of_Macedonia
 furthermore: http://dbpedia.org/resource/Category:Graphics_software broader http://dbpedia.org/resource/Category:Application_software and vice versa
 |-
-|'''Preliminary ideas on computation'''
-|Running a graph algorithm that finds all elementary cycles (Johnson, see related work) on the SKOS subgraph.
+|'''Implementation'''
+|Construction of a graph having all concepts as nodes and the set of edges being skos:broader relations.
 |}
 
-== Structural Criteria ==
-
-=== VQC ST1: Redundant Associative Relations ===
+=== Valueless Associative Relations ===
 {|
 |'''Description'''
 |Two concepts are sibling, but also connected by an associative relation. In that context, the associative relation is not necessary. See ISO_DIS_25964-1, 11.3.2.2 
@@ -138,9 +138,23 @@ furthermore: http://dbpedia.org/resource/Category:Graphics_software broader http
 |'''Example'''
 |
 |-
-|'''Preliminary ideas on computation'''
-|
+|'''Implementation'''
+|Identification of all pairs of concepts that have the same broader or narrower concepts, i.e. they are "sibling terms". All siblings that are related by a skos:related property are returned. 
 |}
+
+=== Solely Transitively Related Concepts ===
+{|
+|'''Description'''
+|skos:broaderTransitive and skos:narrowerTransitive are, according to the SKOS reference document, "not used to make assertions", so they should not be the only relations hierarchically relating two concepts.
+|-
+|'''Example'''
+|
+|-
+|'''Implementation'''
+|Identification of all concept pairs that are related by skos:broaderTransitive or skos:narrowerTransitive properties but not by their skos:broader and skos:narrower subproperties.
+|}
+
+TODO: continue reworking the text below
 
 === VQC ST2: Hierarchically And Associatively Related Concepts ===
 {|
@@ -158,18 +172,6 @@ furthermore: http://dbpedia.org/resource/Category:Graphics_software broader http
 {|
 |'''Description'''
 |Reciprocal relations (e.g., broader/narrower, related) should be included in the controlled vocabularies to, e.g., to achieve better search results using SPARQL in systems without reasoner support.
-|-
-|'''Example'''
-|
-|-
-|'''Preliminary ideas on computation'''
-|
-|}
-
-=== VQC ST4: Solely Transitively Related Concepts ===
-{|
-|'''Description'''
-|skos:broaderTransitive and skos:narrowerTransitive are, according to the SKOS reference document, "not used to make assertions", so they should not be the only relations hierarchically relating two concepts.
 |-
 |'''Example'''
 |
