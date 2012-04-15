@@ -1,4 +1,4 @@
-The vocabulary quality criteria (VQC) defined in the following sections should be applicable to any SKOS vocabulary. Some of the criteria are taken from already existing research (see section "Related Work"). Others reflect our thoughts when investigating real-world thesauri (see section "Thesaurus Dataset").
+The vocabulary quality issues defined in the following sections should be applicable to any SKOS vocabulary. Some of the issues are taken from already existing research (see section "Related Work"). Others reflect our thoughts when investigating real-world thesauri (see section "Thesaurus Dataset").
 
 == Graph-based Criteria ==
 
