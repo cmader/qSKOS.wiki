@@ -154,30 +154,16 @@ furthermore: http://dbpedia.org/resource/Category:Graphics_software broader http
 |Identification of all concept pairs that are related by skos:broaderTransitive or skos:narrowerTransitive properties but not by their skos:broader and skos:narrower subproperties.
 |}
 
-TODO: continue reworking the text below
-
-=== VQC ST2: Hierarchically And Associatively Related Concepts ===
+=== Unidirectionally Related Concepts ===
 {|
 |'''Description'''
-|According to various thesaurus creation guidelines (Aitchison2000, Hedden2011), concepts should not be both hierarchically and associatively related. 
+|Reciprocal relations (e.g., broader/narrower, related) should be included in the controlled vocabularies to, e.g., to achieve better search results using SPARQL in systems without reasoner support. 
 |-
 |'''Example'''
 |
 |-
 |'''Preliminary ideas on computation'''
-|
-|}
-
-=== VQC ST3: Unidirectionally Related Concepts ===
-{|
-|'''Description'''
-|Reciprocal relations (e.g., broader/narrower, related) should be included in the controlled vocabularies to, e.g., to achieve better search results using SPARQL in systems without reasoner support.
-|-
-|'''Example'''
-|
-|-
-|'''Preliminary ideas on computation'''
-|
+|This issue is checked WITHOUT inference of owl:inverseOf properties. We iterate over all triples and check for each property if an inverse property is defined in the SKOS ontology and if the respective statement using this property is included in the vocabulary. If not, the resources associated with this property are returned.
 |}
 
 == Linked Data specific criteria ==
