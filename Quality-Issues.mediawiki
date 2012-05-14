@@ -166,6 +166,30 @@ furthermore: http://dbpedia.org/resource/Category:Graphics_software broader http
 |This issue is checked WITHOUT inference of owl:inverseOf properties. We iterate over all triples and check for each property if an inverse property is defined in the SKOS ontology and if the respective statement using this property is included in the vocabulary. If not, the resources associated with this property are returned.
 |}
 
+=== Omitted Top Concepts ===
+{|
+|'''Description'''
+|A vocabulary should provide "entry points" to the data to provide “efficient access” (SKOS primer) and guidance for human users.
+|-
+|'''Example'''
+|
+|-
+|'''Implementation'''
+|For every ConceptScheme in the controlled vocabulary, a SPARQL query is issued finding resources that are associated with this ConceptScheme by one of the properties skos:hasTopConcept or skos:topConceptOf.
+|}
+
+=== Top Concepts Having Broader Concepts ===
+{|
+|'''Description'''
+|Concepts "internal to the tree" should not be indicated as top concepts, as pointed out in [Allemang2011].
+|-
+|'''Example'''
+|
+|-
+|'''Implementation'''
+|A SPARQL query finds all top concepts (being defined by one of the properties skos:hasTopConcept or skos:topConceptOf) having associated a broader concept.
+|}
+
 == Linked Data Specific Issues ==
 
 When publishing Linked Data, it is important to respect the following "rules" (also see http://www.w3.org/DesignIssues/LinkedData.html):
@@ -276,28 +300,3 @@ This category defines criteria that relate to specific design decisions of the S
 |'''Preliminary ideas on computation'''
 |Use existing SKOS validators (e.g., the poolparty validator) to check SKOS consistency or reimplement in the form of a SPARQL query.
 |}
-
-=== VQC S1: Omitted Top Concepts ===
-{|
-|'''Description'''
-|A vocabulary should provide "entry points" to the data to provide “efficient access” (SKOS primer) and guidance for human users.
-|-
-|'''Example'''
-|
-|-
-|'''Preliminary ideas on computation'''
-|SPARQL query.
-|}
-
-=== VQC S2: Top Concepts Having Broader Concepts ===
-{|
-|'''Description'''
-|Concepts "internal to the tree" should not be indicated as top concepts, as pointed out in [Allemang2011].
-|-
-|'''Example'''
-|
-|-
-|'''Preliminary ideas on computation'''
-|SPARQL query.
-|}
-
