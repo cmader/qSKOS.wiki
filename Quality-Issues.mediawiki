@@ -191,10 +191,10 @@ The issue introduced in this section can be used to create computable metrics fo
 * http://en.wikipedia.org/wiki/Michael_Jackson
 |-
 |'''Implementation'''
-|For each authoritative concept in the vocabulary, a sparql query (against, e.g. the Sindice endpoint) is issued that returns all triples in which the concept shows up as the object. An estimation of the number of other vocabularies referencing the concept can be obtained by examining if the host part of the returned triple subject URIs does't match the publishing host of the vocabulary. Concepts for which no such matches can be found are returned.
+|For each authoritative concept in the vocabulary, a SPARQL query (against, e.g. the Sindice endpoint) is issued that returns all triples in which the concept shows up as the object. An estimation of the number of other vocabularies referencing the concept can be obtained by examining if the host part of the returned triple subject URIs does't match the publishing host of the vocabulary. Concepts for which no such matches can be found are returned.
 |}
 
-=== VQC4: Concept External Link Average ===
+=== Missing Out-Links ===
 {|
 |'''Description'''
 |SKOS concepts can define links to other concepts within one and the same vocabulary, to concepts in other vocabularies, or to external resources on the Web. These external links are essential to, for example,
@@ -206,22 +206,36 @@ The issue introduced in this section can be used to create computable metrics fo
 |'''Example'''
 |The New York Times People Vocabulary is aligned to dbpedia using owl:sameAs properties (e.g., http://data.nytimes.com/64870337666324078863).
 |-
-|'''Preliminary ideas on computation'''
-|Count each concept's links to external resources and compute an average over all concepts in the vocabulary. 
+|'''Implementation'''
+|For each authoritative concept in the vocabulary, a SPARQL query is issued that returns all IRIs that occur as subject or object in triples where this concept is involved. All IRIs that are HTTP URIs and refer to a non-authoritative resource for the concept are counted. Concepts with a count that equals zero are returned.
 |}
 
-=== VQC5: Link Target Availability ===
+=== Broken Links ===
 
 {|
 |'''Description'''
-|If concepts link to other resources (link targets) on the Web, it is important that these resources are dereferencable. The ratio of "working" links (target dereferencable and provides data) vs. "non-working" links (target unreachable or doesn't response) indicates how carefully a vocabulary is maintained.
+|If concepts link to other resources (link targets) on the Web, it is important that these resources are dereferencable and return a response code other than 200 after possible redirections.
 |-
 |'''Example'''
 |New York Times People Vocabulary: Response 404 when dereferencing http://data.nytimes.com/elements/manual
 |-
-|'''Preliminary ideas on computation'''
-|Write a script that dereferences all URIs in the serialized RDF; compute ratio of dereferencable URIs to non-dereferencable URIs
+|'''Implementation'''
+|A SPARQL query is issued that finds all HTTP URIs being part (as subject, predicate, or object) of a triple in the vocabulary. The found URIs are then dereferenced and returned if the HTTP response code is other than 200.
 |}
+
+=== Undefined SKOS Resources ===
+{|
+|'''Description'''
+|The vocabulary should not invent any new terms within the SKOS namespace or use “deprecated” SKOS
+elements like those defined in Appendix D of the SKOS reference.
+|-
+|'''Example'''
+|NSDL Registry Agents Vocabulary uses skos:status, which is not defined in http://www.w3.org/2009/08/skos-reference/skos.rdf
+|-
+|'''Implementation'''
+|Check all used SKOS terms of the vocabulary for their appearance in the SKOS standard document.
+|}
+
 === VQC LD2: HTTP URI Scheme Violation ===
 {|
 |'''Description'''
@@ -237,19 +251,6 @@ The issue introduced in this section can be used to create computable metrics fo
 == SKOS-specific criteria ==
 
 This category defines criteria that relate to specific design decisions of the SKOS ontology.
-
-=== VQC7: Illegal SKOS Terms ===
-
-{|
-|'''Description'''
-|The vocabulary should not invent any new terms within the SKOS namespace. 
-|-
-|'''Example'''
-|NSDL Registry Agents Vocabulary uses skos:status, which is not defined in http://www.w3.org/2009/08/skos-reference/skos.rdf
-|-
-|'''Preliminary ideas on computation'''
-|Check all used SKOS terms of the vocabulary for their appearance in the SKOS standard document.
-|}
 
 === VQC8a: Associative vs. Hierarchical Relation Clashes ===
 
