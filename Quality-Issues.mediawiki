@@ -166,7 +166,7 @@ furthermore: http://dbpedia.org/resource/Category:Graphics_software broader http
 |This issue is checked WITHOUT inference of owl:inverseOf properties. We iterate over all triples and check for each property if an inverse property is defined in the SKOS ontology and if the respective statement using this property is included in the vocabulary. If not, the resources associated with this property are returned.
 |}
 
-== Linked Data specific criteria ==
+== Linked Data Specific Issues ==
 
 When publishing Linked Data, it is important to respect the following "rules" (also see http://www.w3.org/DesignIssues/LinkedData.html):
 * data is provided using standard formats (e.g., RDF which is obviously the case for SKOS vocabularies) 
@@ -230,25 +230,25 @@ The issue introduced in this section can be used to create computable metrics fo
 elements like those defined in Appendix D of the SKOS reference.
 |-
 |'''Example'''
-|NSDL Registry Agents Vocabulary uses skos:status, which is not defined in http://www.w3.org/2009/08/skos-reference/skos.rdf
+|NSDL Registry Agents Vocabulary uses skos:status, which is not defined in http://www.w3.org/2009/08/skos-reference/skos.rdf. http://vocabularyserver.com/emergencias/?tema=575 uses skos:subjectIndicator
 |-
 |'''Implementation'''
-|Check all used SKOS terms of the vocabulary for their appearance in the SKOS standard document.
+|A SPARQL query finds all IRIs that appear in one of the vocabulary's triples in combination with a "deprecated" predicate. "Invented" new terms are found by a SPARQL query, selecting all IRIs in the vocabulary's RDF triples belonging to the SKOS namespace but are not defined in the SKOS ontology. All terms found by the two mentioned queries are returned. 
 |}
 
-=== VQC LD2: HTTP URI Scheme Violation ===
+=== HTTP URI Scheme Violation ===
 {|
 |'''Description'''
 |URIs should be dereferencable. C. Bizer, How to Publish Linked Data on the Web: "In the context of Linked Data, we restrict ourselves to using HTTP URIs only and avoid other URI schemes such as URNs and DOIs."
 |-
 |'''Example'''
-|
+|In CFR Thesaurus (Thesaurus in the Legal domain by the Cornell University) a concept has been identified by a file:// URI
 |-
-|'''Preliminary ideas on computation'''
-|
+|'''Implementation'''
+|A SPARQL query is used to find all IRIs that occur as subject in the vocabulary's RDF triples. If their protocol identifier is other than http or https, the resource is returned.
 |}
 
-== SKOS-specific criteria ==
+== Other Issues ==
 
 This category defines criteria that relate to specific design decisions of the SKOS ontology.
 
@@ -275,27 +275,6 @@ This category defines criteria that relate to specific design decisions of the S
 |-
 |'''Preliminary ideas on computation'''
 |Use existing SKOS validators (e.g., the poolparty validator) to check SKOS consistency or reimplement in the form of a SPARQL query.
-|}
-
-=== VQC9: Deprecated property usage ===
-{|
-|'''Description'''
-|According to appendix D of the SKOS reference, the following properties have been removed from the current SKOS vocabulary version:
-*skos:symbol
-*skos:prefSymbol
-*skos:altSymbol
-*skos:CollectableProperty
-*skos:subject
-*skos:isSubjectOf
-*skos:primarySubject
-*skos:isPrimarySubjectOf
-*skos:subjectIndicator
-|-
-|'''Example'''
-|http://vocabularyserver.com/emergencias/?tema=575 uses skos:subjectIndicator
-|-
-|'''Preliminary ideas on computation'''
-|Compute ratio of deprecated properties to total properties.
 |}
 
 === VQC S1: Omitted Top Concepts ===
