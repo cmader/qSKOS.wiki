@@ -14,10 +14,10 @@ owl:SymmetricProperty.
 |
 |-
 |'''Preliminary ideas on computation'''
-|Compute the ratio of labeled class instances to all instances in the vocabulary.
+|Not implemented yet. Create a SPARQL query, finding all statements involving (subproperties of) rdfs:label for all authoritative concepts. Those concepts having no such statements are returned.
 |}
 
-=== Omitted or Invalid Language ===
+=== Omitted or Invalid Language Tags ===
 
 {|
 |'''Description'''
