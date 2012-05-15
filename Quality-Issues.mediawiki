@@ -299,3 +299,27 @@ This category defines issues that relate to specific design decisions of the SKO
 |'''Implementation'''
 |Can be solved by issuing a SPARQL query.
 |}
+
+=== Ambiguously Preflabeled Concepts ===
+{|
+|'''Description'''
+| According to the SKOS reference document, "A resource has no more than one value of skos:prefLabel per language tag".
+|-
+|'''Example'''
+|
+|-
+|'''Implementation'''
+|A SPARQL query is used to find concepts with at least two prefLabels. In a second step, the language tags of these prefLabels are analyzed and an ambiguity is detected if they are equal.
+|}
+
+=== Disjoint Labels Violation ===
+{|
+|'''Description'''
+| Covers condition S13 from the SKOS reference document, stating that "skos:prefLabel, skos:altLabel and skos:hiddenLabel are pairwise disjoint properties".
+|-
+|'''Example'''
+|
+|-
+|'''Implementation'''
+|A SPARQL query collects all labels of all concepts, building an in-memory structure. This structure is then checked for disjoint entries.
+|}
