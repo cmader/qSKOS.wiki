@@ -272,12 +272,11 @@ elements like those defined in Appendix D of the SKOS reference.
 |A SPARQL query is used to find all IRIs that occur as subject in the vocabulary's RDF triples. If their protocol identifier is other than http or https, the resource is returned.
 |}
 
-== Other Issues ==
+== SKOS Semi-Formal Consistency Issues ==
 
-This category defines criteria that relate to specific design decisions of the SKOS ontology.
+This category defines issues that relate to specific design decisions of the SKOS ontology. Some of them are also semi-formally expressed in the SKOS reference documentation.
 
-=== VQC8a: Associative vs. Hierarchical Relation Clashes ===
-
+=== Associative vs. Hierarchical Relation Clashes ===
 {|
 |'''Description'''
 |Covers condition S27 from the SKOS reference document, that has not been defined formally.
@@ -285,8 +284,8 @@ This category defines criteria that relate to specific design decisions of the S
 |'''Example'''
 |
 |-
-|'''Preliminary ideas on computation'''
-|Use existing SKOS validators (e.g., the poolparty validator) to check SKOS consistency or reimplement in the form of a SPARQL query.
+|'''Implementation'''
+|In a first step, all pairs of concepts are found that are associatively connected, using a SPARQL query. In the second step, a graph is created, containing only hierarchically related concepts and the respective relations. For each concept pair from the first step, we check for a path in the graph from step two. If such a path is found, a clash has been identified and the causing concepts are returned.
 |}
 
 === VQC8b: Exact vs. Associative and Hierarchical Mapping Clashes ===
