@@ -4,19 +4,6 @@ owl:SymmetricProperty.
 
 == Labeling and Documentation Issues ==
 
-=== Missing Labels ===
-
-{|
-|'''Description'''
-|To make the vocabulary more convenient for humans to use, instances of SKOS classes (Concept, ConceptScheme, Collection) should be labeled using e.g., prefLabel, altLabel, rdfs:label, dc:title.
-|-
-|'''Example'''
-|
-|-
-|'''Preliminary ideas on computation'''
-|Not implemented yet. Create a SPARQL query, finding all statements involving (subproperties of) rdfs:label for all authoritative concepts. Those concepts having no such statements are returned.
-|}
-
 === Omitted or Invalid Language Tags ===
 
 {|
@@ -83,6 +70,19 @@ http://purl.org/collections/nl/am/t-6081 defines skos:altLabel "streekvervoer" a
 |-
 |'''Implementation'''
 |Iteration over all authoritative concepts, collecting their respective labels. In a second pass, similarity of all possible label pairs is checkt by a similarity function. Concept labels with a similarity value below a given threshold, are considered conflicting and are returned. In the current implementation, the similarity function is string equality with a threshold equal to 1.
+|}
+
+=== Missing Labels ===
+
+{|
+|'''Description'''
+|To make the vocabulary more convenient for humans to use, instances of SKOS classes (Concept, ConceptScheme, Collection) should be labeled using e.g., prefLabel, altLabel, rdfs:label, dc:title.
+|-
+|'''Example'''
+|
+|-
+|'''Preliminary ideas on computation'''
+|Not implemented yet. Create a SPARQL query, finding all statements involving (subproperties of) rdfs:label for all authoritative concepts. Those concepts having no such statements are returned.
 |}
 
 == Structural Issues ==
