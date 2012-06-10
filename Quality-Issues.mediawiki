@@ -244,7 +244,7 @@ The issue introduced in this section can be used to create computable metrics fo
 |New York Times People Vocabulary: Response 404 when dereferencing http://data.nytimes.com/elements/manual
 |-
 |'''Implementation'''
-|A SPARQL query is issued that finds all HTTP URIs being part (as subject, predicate, or object) of a triple in the vocabulary. The found URIs are then dereferenced and returned if the HTTP response code is other than 200.
+|A SPARQL query is issued that finds all HTTP URIs being part (as subject, predicate, or object) of a triple in the vocabulary. The found URIs are then dereferenced and returned if the HTTP response code (after possible redirections) is other than 200.
 |}
 
 === Undefined SKOS Resources ===
