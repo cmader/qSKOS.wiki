@@ -1,5 +1,3 @@
-# 
-
 This page complements the currently implemented [Quality Issues](https://github.com/cmader/qSKOS/wiki/Quality-Issues) with additional, not yet implemented issues that may be useful to be included in qSKOS.
 
 == Qualifier Misuse ==
