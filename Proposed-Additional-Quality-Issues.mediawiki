@@ -14,7 +14,7 @@ A qualified concept is usually labeled in the form <tt>name (qualifier)</tt>.
 
 {|
 |'''Description'''
-| <tt>name</tt> AND <tt>qualifier</tt> must not be prefered labels of other concepts in the vocabulary.
+| <tt>name</tt> AND <tt>qualifier</tt> are both prefered labels of other concepts in the vocabulary.
 |-
 |'''Example'''
 |"cathedral (baroque)" and the concepts "cathedral" and "baroque" already exist
