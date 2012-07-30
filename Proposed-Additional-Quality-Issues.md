@@ -1,0 +1,12 @@
+# Qualifier Misuse
+
+## Description
+
+According to [Harpring2010](http://www.getty.edu/research/publications/electronic_publications/intro_controlled_vocab/relationships.html), qualifiers should not be used to
+1. represent a compount concept
+2. define a term
+3. establish a term's hierarchical context
+
+## Approach
+
+
