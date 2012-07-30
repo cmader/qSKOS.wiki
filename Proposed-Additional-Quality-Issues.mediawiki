@@ -17,7 +17,7 @@ A qualified concept is usually labeled in the form <tt>name (qualifier)</tt>.
 | <tt>name</tt> AND <tt>qualifier</tt> must not be prefered labels of other concepts in the vocabulary.
 |-
 |'''Example'''
-|
+|"cathedral (baroque)" and the concepts "cathedral" and "baroque" already exist
 |-
 |'''Implementation'''
 |
@@ -30,7 +30,33 @@ A qualified concept is usually labeled in the form <tt>name (qualifier)</tt>.
 | No other concept labeled with <tt>name</tt> exists AND the <tt>skos:scopeNote</tt> is empty.
 |-
 |'''Example'''
+|"school (elementary)". Better use "elementary school".
+|-
+|'''Implementation'''
 |
+|}
+
+=== Term Hierarchy Establishment ===
+
+{|
+|'''Description'''
+| No other concept labeled with <tt>name</tt> exists AND the concept is not part of a hierarchy.
+|-
+|'''Example'''
+|
+|-
+|'''Implementation'''
+|
+|}
+
+== Syntactic Errors ==
+
+{|
+|'''Description'''
+| Textual constraints on some properties like rdfs:label and subclasses thereof. 
+|-
+|'''Example'''
+| Rules of quality assurance processes like [http://www.ncbi.nlm.nih.gov/pubmed/19475726 NCIt] where concept names must start with a letter or underscore.
 |-
 |'''Implementation'''
 |
