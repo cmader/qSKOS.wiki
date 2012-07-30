@@ -1,5 +1,7 @@
 # Qualifier Misuse
 
+This page complements the currently implemented [Quality Issues](https://github.com/cmader/qSKOS/wiki/Quality-Issues) with additional, not yet implemented issues that may be useful to be included in qSKOS.
+
 ## Description
 
 According to [Harpring2010](http://www.getty.edu/research/publications/electronic_publications/intro_controlled_vocab/relationships.html), qualifiers should not be used to
