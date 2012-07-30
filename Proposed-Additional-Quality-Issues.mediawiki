@@ -62,3 +62,17 @@ A qualified concept is usually labeled in the form <tt>name (qualifier)</tt>.
 |
 |}
 
+== Missing Associative Relations ==
+
+{|
+|'''Description'''
+| Concepts that can easily be confused by the vocabulary users should be associatively connected by <tt>skos:related</tt>. Such concepts can be identified by sharing (substrings of) the prefered label AND are not directly connected by any SKOS property.
+|-
+|'''Example'''
+| Harpring2010, "military camps" and "military bases".
+|-
+|'''Implementation'''
+|
+|}
+
+
