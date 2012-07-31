@@ -60,11 +60,7 @@ A qualified concept is usually labeled in the form <tt>name (qualifier)</tt>.
 |-
 |'''Implementation'''
 |In a triple store with RDFS entailment, this can be tested with the SPARQL query
-<code>SELECT * WHERE {
- ?concept rdf:type skos:Concept .
- ?concept skos:prefLabel ?label .
- FILTER regex(?label, "^[^_A-Za-z]")
-}</code>
+<code>SELECT * WHERE {?concept rdf:type skos:Concept. ?concept skos:prefLabel ?label. FILTER regex(?label, "^[^_\\p{L}]")}</code>
 |}
 
 == Missing Associative Relations ==
