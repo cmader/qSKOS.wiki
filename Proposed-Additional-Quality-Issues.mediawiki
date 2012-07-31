@@ -59,7 +59,7 @@ A qualified concept is usually labeled in the form <tt>name (qualifier)</tt>.
 | Rules of quality assurance processes like [http://www.ncbi.nlm.nih.gov/pubmed/19475726 NCIt] where concept names must start with a letter or underscore.
 |-
 |'''Implementation'''
-|In an triple store with RDFS entailment, this can be tested with the SPARQL query
+|In a triple store with RDFS entailment, this can be tested with the SPARQL query
 <code>SELECT * WHERE {
  ?concept rdf:type skos:Concept .
  ?concept skos:prefLabel ?label .
