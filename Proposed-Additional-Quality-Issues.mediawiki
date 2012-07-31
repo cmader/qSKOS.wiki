@@ -20,7 +20,7 @@ A qualified concept is usually labeled in the form <tt>name (qualifier)</tt>.
 |"cathedral (baroque)" and the concepts "cathedral" and "baroque" already exist
 |-
 |'''Implementation'''
-| I. Find concepts with qualifiers in their prefLabels: <code>SELECT * WHERE {?concept rdf:type skos:Concept. ?concept skos:prefLabel ?label. FILTER regex(?label, "^\\p{L}+\\p{Zs}\\(.*\\)")}</code>
+| I. Find concepts with qualifiers in their <tt>prefLabels</tt> in an triplestore with RDFS inferencing: <code>SELECT * WHERE {?concept rdf:type skos:Concept. ?concept skos:prefLabel ?label. FILTER regex(?label, "^\\p{L}+\\p{Zs}\\(.*\\)")}</code>
 II. Check if the <tt>name</tt> and <tt>qualifier</tt> parts of the returned labels are both concepts (Can also be done by a trivial SPARQL query)
 |}
 
