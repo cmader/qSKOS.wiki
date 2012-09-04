@@ -175,7 +175,7 @@ furthermore: http://dbpedia.org/resource/Category:Graphics_software broader http
 |In EuroVoc, the ConceptScheme http://eurovoc.europa.eu/100141 doesn't have a top concept defined.
 |-
 |'''Implementation'''
-|For every ConceptScheme in the controlled vocabulary, a SPARQL query is issued finding resources that are associated with this ConceptScheme by one of the properties skos:hasTopConcept or skos:topConceptOf.
+|For every ConceptScheme in the controlled vocabulary, a SPARQL query is issued finding resources that are associated with this ConceptScheme by one of the properties skos:hasTopConcept or skos:topConceptOf. TODO: extend notion of top concepts also by concepts having no broader concept (as suggested in [Abdul Manaf2012]).
 |}
 
 === Top Concepts Having Broader Concepts ===
