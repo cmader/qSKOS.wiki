@@ -12,3 +12,4 @@ Lots of work has already been performed in the domain of data quality, but there
 * Hopcroft, J.; Tarjan, R. (1973), Efficient algorithms for graph manipulation, Communications of the ACM 16: pp. 372–378
 * Aitchison, J. (2000), Thesaurus construction and use: a practical manual, ASLIB 2000  
 * Hedden, H. (2011), The Accidential Taxonomist, Palgrave Macmillan 2011
+* Abdul Manaf, N.A. (2012), The Current State of SKOS Vocabularies on the Web, ESWC2012
