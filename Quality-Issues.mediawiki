@@ -30,21 +30,6 @@ owl:SymmetricProperty.
 |Iteration over all concepts in the vocabulary and creation of a global set of language tags appearing in the vocabulary. In a second iteration, each concept having a set of language tags that is not equal to the global language tag set is returned.
 |}
 
-=== Disjoint Labels Violation ===
-
-{|
-|'''Description'''
-|According to the SKOS-Reference, section 5.4 (Integrity Conditions) prefLabel, altLabel and hiddenLabel are pairwise disjoint properties. However, there are numerous vocabularies violating this definition.
-|-
-|'''Example'''
-|http://www.afp-ifm-thesaurus.net/t-pro/Merkzeichen prefLabel and altLabel identical (marques@fr)
-http://lod.geospecies.org/kingdoms/Af?format=rdf prefLabel and altLabel identical (Bacteria)
-http://www.afp-ifm-thesaurus.net/t-pro/Motto prefLabel and hiddenLabel identical (motto@de)	
-|-
-|'''Implementation'''
-|Iteration over all triples in the vocabulary and filter for subjects that have identical values for their skos:prefLabel, skos:altLabel and skos:hiddenLabel triples.
-|}
-
 === Undocumented Concepts ===
 
 {|
@@ -315,10 +300,13 @@ This category defines issues that relate to specific design decisions of the SKO
 === Disjoint Labels Violation ===
 {|
 |'''Description'''
-| Covers condition S13 from the SKOS reference document, stating that "skos:prefLabel, skos:altLabel and skos:hiddenLabel are pairwise disjoint properties".
+| Covers condition S13 from the SKOS reference document (section 5.4) stating that "skos:prefLabel, skos:altLabel and skos:hiddenLabel are pairwise disjoint properties".
 |-
 |'''Example'''
-|The concept http://aims.fao.org/aos/agrovoc/c_35337 in AGROVOC has the string literal "tüske" defined as both prefLabel and altLabel
+|The concept http://aims.fao.org/aos/agrovoc/c_35337 in AGROVOC has the string literal "tüske" defined as both prefLabel and altLabel. 
+http://www.afp-ifm-thesaurus.net/t-pro/Merkzeichen prefLabel and altLabel identical (marques@fr)
+http://lod.geospecies.org/kingdoms/Af?format=rdf prefLabel and altLabel identical (Bacteria)
+http://www.afp-ifm-thesaurus.net/t-pro/Motto prefLabel and hiddenLabel identical (motto@de)	
 |-
 |'''Implementation'''
 |A SPARQL query collects all labels of all concepts, building an in-memory structure. This structure is then checked for disjoint entries.
