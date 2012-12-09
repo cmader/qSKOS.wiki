@@ -77,7 +77,7 @@ II. Check if the <tt>name</tt> and <tt>qualifier</tt> parts of the returned labe
 |
 |}
 
-== Misuse of Associative Relations ==
+== Misuse of Mapping Relations ==
 
 {|
 |'''Description'''
