@@ -77,4 +77,16 @@ II. Check if the <tt>name</tt> and <tt>qualifier</tt> parts of the returned labe
 |
 |}
 
+== Misuse of Associative Relations ==
+
+{|
+|'''Description'''
+| According to the SKOS reference, mapping relations should connect concepts that lie in different concept schemes.
+|-
+|'''Example'''
+| 
+|-
+|'''Implementation'''
+|
+|}
 
