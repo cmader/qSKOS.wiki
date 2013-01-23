@@ -88,7 +88,7 @@ An orphan concept is a concept without any associative or hierarchical relations
 |Iteration over all concepts in the vocabulary and returning that don't have associated resources using (subproperties of) skos:semanticRelation.
 |}
 
-=== Weakly Connected Components ===
+=== Disconnected Concept Clusters ===
 
 {|
 |'''Description'''
