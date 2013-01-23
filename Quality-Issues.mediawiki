@@ -43,7 +43,7 @@ owl:SymmetricProperty.
 |Iteration over all concepts in the vocabulary and find those not using one of skos:note, skos:changeNote, skos:definition, skos:editorialNote, skos:example, skos:historyNote, or skos:scopeNote 
 |}
 
-=== Label Conflicts ===
+=== Overlapping Labels ===
 
 {|
 |'''Description'''
