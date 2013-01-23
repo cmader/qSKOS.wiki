@@ -285,7 +285,7 @@ This category defines issues that relate to specific design decisions of the SKO
 |Can be solved by issuing a SPARQL query.
 |}
 
-=== Ambiguously Preflabeled Concepts ===
+=== Inconsistent Preferred Labels ===
 {|
 |'''Description'''
 | According to the SKOS reference document, "A resource has no more than one value of skos:prefLabel per language tag".
