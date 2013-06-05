@@ -90,7 +90,7 @@ II. Check if the <tt>name</tt> and <tt>qualifier</tt> parts of the returned labe
 |
 |}
 
-== Broader is not an Immediate Hierarchical Link ==
+== skos:broader is not an Immediate Hierarchical Link ==
 
 {|
 |'''Description'''
@@ -131,4 +131,64 @@ WHERE {
     BIND (CONCAT("skos:broader relation from ", ?thisLabel, "  to ", ?zLabel, " does not assert an 
     immediate hierarchical link") AS ?message)
 }</pre>
+|}
+
+
+== skos:broadMatch is not an Immediate Hierarchical Link ==
+
+{|
+|'''Description'''
+|  skos:broadMatch should be used only to assert a direct (immediate) hierarchical link between two concept schemes
+|-
+|'''Example'''
+|
+|-
+|'''Implementation'''
+| Implementation in SPARQL: <br>
+<pre> 
+ASK WHERE {
+    ?x skos:broaderTransitive ?y .
+    ?y skos:broaderTransitive ?z .
+    ?x skos:broadMatch ?z .
+    ?x skos:inScheme ?scheme1 .
+    ?z skos:inScheme ?scheme2 .
+    {
+        ?y skos:inScheme ?scheme2 .
+    }
+    UNION
+    {
+        ?y skos:inScheme ?scheme1 .
+    } .
+    FILTER ((((?x != ?y) && (?y != ?z)) && (?x != ?z)) && (?scheme1 != ?scheme2)) .
+}
+</pre> 
+Implementation in SPIN: <br>
+<pre>
+CONSTRUCT {
+    _:b0 a spin:ConstraintViolation .
+    _:b0 rdfs:comment "skos:broadMatch should should be used to assert a direct (immediate) hierarchical link between two concept schemes" .
+    _:b0 rdfs:label ?message .
+    _:b0 spin:violationRoot ?this .
+    _:b0 spin:violationPath skos:broadMatch .
+}
+WHERE {
+    ?this skos:broaderTransitive ?y .
+    ?y skos:broaderTransitive ?z .
+    ?this skos:broadMatch ?z .
+    ?this skos:prefLabel ?thisLabel .
+    ?z skos:prefLabel ?zLabel .
+    ?this skos:inScheme ?scheme1 .
+    ?z skos:inScheme ?scheme2 .
+    {
+        ?y skos:inScheme ?scheme2 .
+    }
+    UNION
+    {
+        ?y skos:inScheme ?scheme1 .
+    } .
+    FILTER ((((?this != ?y) && (?y != ?z)) && (?this != ?z)) && (?scheme1 != ?scheme2)) .
+    BIND (CONCAT("skos:broadMatch relation from ", ?thisLabel, "  to ", ?zLabel, " does not assert an 
+    immediate hierarchical link") AS ?message) .
+}
+</pre>
 |}
