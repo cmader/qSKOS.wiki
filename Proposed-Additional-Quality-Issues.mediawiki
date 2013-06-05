@@ -192,3 +192,91 @@ WHERE {
 }
 </pre>
 |}
+
+== Vocabulary Network is not a Conservative Extension of each Vocabulary Inside==
+
+{|
+|'''Description'''
+|  A SKOS model should be a conservative extension of each concept scheme inside the model, following a well-established constraint on ontology networks
+|-
+|'''Example'''
+|
+|-
+|'''Implementation'''
+| 
+1. Add a transitive property <code>broaderTransitiveLocal</code> <br>
+2. Add the following rules:  <br>
+<pre>
+CONSTRUCT {
+    ?this :broaderTransitiveLocal ?y .
+}
+WHERE {
+    ?this skos:broader ?y .
+    ?this skos:inScheme ?s .
+    ?y skos:inScheme ?s .
+}
+</pre> <br>
+<pre>
+CONSTRUCT {
+    ?this :broaderTransitiveLocal ?y .
+}
+WHERE {
+    ?this skos:broader ?y .
+    ?this skos:inScheme ?s .
+    ?y skos:inScheme ?s .
+}
+</pre> <br>
+<pre>
+CONSTRUCT {
+    ?this skos:broaderTransitive ?z .
+}
+WHERE {
+    ?this skos:broaderTransitive ?y .
+    ?y skos:exactMatch ?z .
+}
+</pre> <br>
+<pre>
+CONSTRUCT {
+    ?this skos:broaderTransitive ?z .
+}
+WHERE {
+    ?this skos:exactMatch ?y .
+    ?y skos:broaderTransitive ?z .
+}
+</pre> <br>
+3. The conservative extension constraint can then be implemented in SPARQL as follows: <br>
+<pre>
+ASK WHERE {
+    ?x skos:broaderTransitive ?y .
+    ?x skos:inScheme ?s .
+    ?y skos:inScheme ?s .
+    NOT EXISTS {
+        ?x :broaderTransitiveLocal ?y .
+    } .
+}
+</pre> 
+Alternatively, the conservative extension constraint can be implemented in SPIN as follows: <br>
+<pre>
+CONSTRUCT {
+    _:b0 a spin:ConstraintViolation .
+    _:b0 rdfs:comment "(CE) Model is not a conservative extension of its concepts chemes" .
+    _:b0 rdfs:label ?message .
+    _:b0 spin:violationRoot ?this .
+    _:b0 spin:violationPath skos:broaderTransitive .
+}
+WHERE {
+    ?this skos:broaderTransitive ?y .
+    ?this skos:inScheme ?s .
+    ?y skos:inScheme ?s .
+    ?this skos:prefLabel ?thisLabel .
+    ?y skos:prefLabel ?yLabel .
+    ?s skos:prefLabel ?sLabel .
+    NOT EXISTS {
+        ?this :broaderTransitiveLocal ?y .
+    } .
+    BIND (CONCAT("The SKOS model is not a conservative extension of concept scheme ", ?sLabel, ".
+    The broaderTransitive-relation from ", ?thisLabel, " to ", ?yLabel, " is not derivable from scheme ",
+    ?sLabel, " alone") AS ?message) .
+}
+</pre>
+|}
