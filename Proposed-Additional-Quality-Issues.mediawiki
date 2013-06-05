@@ -90,3 +90,44 @@ II. Check if the <tt>name</tt> and <tt>qualifier</tt> parts of the returned labe
 |
 |}
 
+== Broader is not an Immediate Hierarchical Link ==
+
+{|
+|'''Description'''
+|  The SKOS reference recommends that skos:broader is used only to assert a direct (immediate) hierarchical link
+|-
+|'''Example'''
+|
+|-
+|'''Implementation'''
+| Implementation in SPARQL: <br>
+<pre> ASK WHERE  {
+    ?x skos:broaderTransitive ?y .
+    ?y skos:broaderTransitive ?z .
+    ?x skos:broader ?z .
+    ?x skos:inScheme ?s .
+    ?y skos:inScheme ?s .
+    ?z skos:inScheme ?s .
+    FILTER (((?x != ?y) && (?y != ?z)) && (?x != ?z)) .
+} </pre> 
+Implementation in SPIN: <br>
+<pre>CONSTRUCT {
+    _:b0 a spin:ConstraintViolation .
+    _:b0 rdfs:comment "skos:broader should should be used to assert a direct (immediate) hierarchical link" .
+    _:b0 rdfs:label ?message .
+    _:b0 spin:violationRoot ?this .
+    _:b0 spin:violationPath skos:broader .
+}
+WHERE {
+    ?this skos:broaderTransitive ?y .
+    ?y skos:broaderTransitive ?z .
+    ?this skos:broader ?z .
+    ?this skos:inScheme ?s .
+    ?y skos:inScheme ?s .
+    ?z skos:inScheme ?s .
+    FILTER (((?this != ?y) && (?y != ?z)) && (?this != ?z)) .
+    ?this skos:prefLabel ?thisLabel .
+    ?z skos:prefLabel ?zLabel .
+    BIND (CONCAT("skos:broader relation from ", ?thisLabel, "  to ", ?zLabel, " does not assert an immediate hierarchical link") AS ?message)
+}</pre>
+|}
