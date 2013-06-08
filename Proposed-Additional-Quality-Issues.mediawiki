@@ -113,7 +113,8 @@ II. Check if the <tt>name</tt> and <tt>qualifier</tt> parts of the returned labe
 Implementation in SPIN: <br>
 <pre>CONSTRUCT {
     _:b0 a spin:ConstraintViolation .
-    _:b0 rdfs:comment "skos:broader should should be used to assert a direct (immediate) hierarchical link" .
+    _:b0 rdfs:comment "skos:broader should should be used to assert a direct (immediate) hierarchical
+                       link" .
     _:b0 rdfs:label ?message .
     _:b0 spin:violationRoot ?this .
     _:b0 spin:violationPath skos:broader .
@@ -138,7 +139,8 @@ WHERE {
 
 {|
 |'''Description'''
-|  skos:broadMatch should be used only to assert a direct (immediate) hierarchical link between two concept schemes
+|  skos:broadMatch should be used only to assert a direct (immediate)
+   hierarchical link between two concept schemes
 |-
 |'''Example'''
 |
@@ -166,7 +168,8 @@ Implementation in SPIN: <br>
 <pre>
 CONSTRUCT {
     _:b0 a spin:ConstraintViolation .
-    _:b0 rdfs:comment "skos:broadMatch should should be used to assert a direct (immediate) hierarchical link between two concept schemes" .
+    _:b0 rdfs:comment "skos:broadMatch should should be used to assert a direct
+                       (immediate) hierarchical link between two concept schemes" .
     _:b0 rdfs:label ?message .
     _:b0 spin:violationRoot ?this .
     _:b0 spin:violationPath skos:broadMatch .
@@ -187,8 +190,8 @@ WHERE {
         ?y skos:inScheme ?scheme1 .
     } .
     FILTER ((((?this != ?y) && (?y != ?z)) && (?this != ?z)) && (?scheme1 != ?scheme2)) .
-    BIND (CONCAT("skos:broadMatch relation from ", ?thisLabel, "  to ", ?zLabel, " does not assert an 
-    immediate hierarchical link") AS ?message) .
+    BIND (CONCAT("skos:broadMatch relation from ", ?thisLabel, "  to ", ?zLabel,
+          " does not assert an immediate hierarchical link") AS ?message) .
 }
 </pre>
 |}
@@ -197,7 +200,10 @@ WHERE {
 
 {|
 |'''Description'''
-|  A SKOS model should be a conservative extension of each concept scheme inside the model, following a well-established constraint on ontology networks. This means that every broaderTransitive-assertion between two concepts from the same concept scheme S should be derivable from the concept scheme S alone, i.e., should still be derivable when we remove all mapping-relations from S to other concept schemes. 
+|  A SKOS model should be a conservative extension of each concept scheme inside the model, following
+a well-established constraint on ontology networks. This means that every broaderTransitive-assertion
+between two concepts from the same concept scheme S should be derivable from the concept scheme S alone, 
+i.e., should still be derivable when we remove all mapping-relations from S to other concept schemes. 
 |-
 |'''Example'''
 |
