@@ -271,3 +271,42 @@ WHERE {
 </pre> <br>
 For theoretical background, see "Semantics for mapping relations in SKOS", Web Reasoning and Rule Systems 2013
 |}
+
+== Unique Concept Scheme ==
+
+{|
+|'''Description'''
+| As stated in the SKOS primer, "there is no mechanism in SKOS to record that a specifc statement ... pertains to a specific concept scheme". However, if we assume as a modelling convention that a concept may belong to at most one concept scheme, we can identify a concept scheme S with all assertions that refer only to concepts that are in scheme S. An assertion <code>x skos:broader y</code>, e.g., can be considered a part of concept scheme S if both x and y belong to S.
+|-
+|'''Example'''
+|
+|-
+|'''Implementation'''
+|Implementation in SPARQL: <br>
+<pre>
+ASK WHERE {
+    ?this skos:inScheme ?scheme1 .
+    ?this skos:inScheme ?scheme2 .
+    FILTER (?scheme1 != ?scheme2) .
+}
+</pre> <br>
+Implementation in SPIN: <br>
+<pre>
+CONSTRUCT {
+    _:b0 a spin:ConstraintViolation .
+    _:b0 rdfs:comment "A concept can't belong to two different concept schemes" .
+    _:b0 rdfs:label ?message .
+    _:b0 spin:violationRoot ?this .
+    _:b0 spin:violationPath skos:inScheme .
+}
+WHERE {
+    ?this skos:inScheme ?scheme1 .
+    ?this skos:inScheme ?scheme2 .
+    ?this skos:prefLabel ?thisLabel .
+    ?scheme1 skos:prefLabel ?scheme1Label .
+    ?scheme2 skos:prefLabel ?scheme2Label .
+    FILTER (?scheme1 != ?scheme2) .
+    BIND (CONCAT("Concept ", ?thisLabel, " belongs to concept scheme ", ?scheme1Label, " and to concept scheme ", ?scheme2Label) AS ?message) .
+}
+</pre>
+|}
