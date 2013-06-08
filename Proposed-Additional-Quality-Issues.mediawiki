@@ -200,9 +200,9 @@ WHERE {
 
 {|
 |'''Description'''
-|  A SKOS model should be a conservative extension of each concept scheme inside the model, following
-a well-established constraint on ontology networks. This means that every broaderTransitive-assertion
-between two concepts from the same concept scheme S should be derivable from the concept scheme S alone, 
+|  A SKOS model should be a conservative extension of each concept scheme inside the model, following <br>
+a well-established constraint on ontology networks. This means that every broaderTransitive-assertion <br>
+between two concepts from the same concept scheme S should be derivable from the concept scheme S alone, <br>
 i.e., should still be derivable when we remove all mapping-relations from S to other concept schemes. 
 |-
 |'''Example'''
@@ -241,8 +241,8 @@ WHERE {
         ?this :broaderTransitiveLocal ?y .
     } .
     BIND (CONCAT("The SKOS model is not a conservative extension of concept scheme ", ?sLabel, ".
-    The broaderTransitive-relation from ", ?thisLabel, " to ", ?yLabel, " is not derivable from scheme ",
-    ?sLabel, " alone") AS ?message) .
+    The broaderTransitive-relation from ", ?thisLabel, " to ", ?yLabel, " is not derivable
+    from scheme ", ?sLabel, " alone") AS ?message) .
 }
 </pre>
 The above implementations make use of the property <code>broaderTransitiveLocal</code> representing the transitive closure of local broader-links, i.e., broader-links between concepts from the same concept scheme. The semantics for <code>broaderTransitiveLocal</code> can be implemented with the following SPARQL inference rule:  <br>
@@ -282,7 +282,9 @@ For theoretical background, see "Semantics for mapping relations in SKOS", Web R
 
 {|
 |'''Description'''
-| As stated in the SKOS primer, "there is no mechanism in SKOS to record that a specifc statement ... pertains to a specific concept scheme". However, if we assume as a modelling convention that a concept may belong to at most one concept scheme, we can identify a concept scheme S with all assertions that refer only to concepts that are in scheme S. An assertion <code>x skos:broader y</code>, e.g., can be considered a part of concept scheme S if both x and y belong to S.
+| As stated in the SKOS primer, "there is no mechanism in SKOS to record that a specifc statement ... pertains to a <br>
+specific concept scheme". However, if we assume as a modelling convention that a concept may belong to at most <br>
+one concept scheme, we can identify a concept scheme S with all assertions that refer only to concepts that are <br> in scheme S. An assertion <code>x skos:broader y</code>, e.g., can be considered a part of concept scheme S if both x and y <br> belong to S.
 |-
 |'''Example'''
 |
@@ -312,7 +314,8 @@ WHERE {
     ?scheme1 skos:prefLabel ?scheme1Label .
     ?scheme2 skos:prefLabel ?scheme2Label .
     FILTER (?scheme1 != ?scheme2) .
-    BIND (CONCAT("Concept ", ?thisLabel, " belongs to concept scheme ", ?scheme1Label, " and to concept scheme ", ?scheme2Label) AS ?message) .
+    BIND (CONCAT("Concept ", ?thisLabel, " belongs to concept scheme ", ?scheme1Label, " and to
+    concept scheme ", ?scheme2Label) AS ?message) .
 }
 </pre>
 |}
