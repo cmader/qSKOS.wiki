@@ -139,7 +139,7 @@ WHERE {
 
 {|
 |'''Description'''
-|  skos:broadMatch should be used only to assert a direct (immediate) <br> hierarchical link between two concept schemes
+|  skos:broadMatch should be used only to assert a direct (immediate)  hierarchical link between two concept schemes
 |-
 |'''Example'''
 |
@@ -274,7 +274,7 @@ WHERE {
     ?y skos:broaderTransitive ?z .
 }
 </pre> <br>
-For theoretical background, see "Semantics for mapping relations in SKOS", Web Reasoning and Rule Systems 2013
+The conservative extension constraint assumes that a concept belongs to at most one concept scheme, see quality issue "Unique Concept Scheme" below. For theoretical background, see "Semantics for mapping relations in SKOS", Web Reasoning and Rule Systems 2013
 |}
 
 == Unique Concept Scheme ==
