@@ -269,5 +269,5 @@ WHERE {
     ?y skos:broaderTransitive ?z .
 }
 </pre> <br>
-
+For theoretical background, see "Semantics for mapping relations in SKOS", Web Reasoning and Rule Systems 2013
 |}
