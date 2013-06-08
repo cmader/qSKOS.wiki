@@ -197,7 +197,7 @@ WHERE {
 
 {|
 |'''Description'''
-|  A SKOS model should be a conservative extension of each concept scheme inside the model, following a well-established constraint on ontology networks
+|  A SKOS model should be a conservative extension of each concept scheme inside the model, following a well-established constraint on ontology networks. This means that every broaderTransitive-relation between two concepts from the same concept scheme should be derivable from that concept scheme alone, i.e., should still be derivable when we remove all mapping-relations to other concept schemes. 
 |-
 |'''Example'''
 |
@@ -205,42 +205,42 @@ WHERE {
 |'''Implementation'''
 | 
 1. Add a transitive property <code>broaderTransitiveLocal</code> <br>
-2. Add the following rules:  <br>
+2. Add the following inference rules:  <br>
 <pre>
 CONSTRUCT {
-    ?this :broaderTransitiveLocal ?y .
+    ?x :broaderTransitiveLocal ?y .
 }
 WHERE {
-    ?this skos:broader ?y .
-    ?this skos:inScheme ?s .
+    ?x skos:broader ?y .
+    ?x skos:inScheme ?s .
     ?y skos:inScheme ?s .
 }
 </pre> <br>
 <pre>
 CONSTRUCT {
-    ?this :broaderTransitiveLocal ?y .
+    ?x :broaderTransitiveLocal ?y .
 }
 WHERE {
-    ?this skos:broader ?y .
-    ?this skos:inScheme ?s .
+    ?x skos:broader ?y .
+    ?x skos:inScheme ?s .
     ?y skos:inScheme ?s .
 }
 </pre> <br>
 <pre>
 CONSTRUCT {
-    ?this skos:broaderTransitive ?z .
+    ?x skos:broaderTransitive ?z .
 }
 WHERE {
-    ?this skos:broaderTransitive ?y .
+    ?x skos:broaderTransitive ?y .
     ?y skos:exactMatch ?z .
 }
 </pre> <br>
 <pre>
 CONSTRUCT {
-    ?this skos:broaderTransitive ?z .
+    ?x skos:broaderTransitive ?z .
 }
 WHERE {
-    ?this skos:exactMatch ?y .
+    ?x skos:exactMatch ?y .
     ?y skos:broaderTransitive ?z .
 }
 </pre> <br>
