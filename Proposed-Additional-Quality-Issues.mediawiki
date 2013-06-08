@@ -197,13 +197,48 @@ WHERE {
 
 {|
 |'''Description'''
-|  A SKOS model should be a conservative extension of each concept scheme inside the model, following a well-established constraint on ontology networks. This means that every broaderTransitive-relation between two concepts from the same concept scheme should be derivable from that concept scheme alone, i.e., should still be derivable when we remove all mapping-relations to other concept schemes. 
+|  A SKOS model should be a conservative extension of each concept scheme inside the model, following a well-established constraint on ontology networks. This means that every broaderTransitive-assertion between two concepts from the same concept scheme S should be derivable from the concept scheme S alone, i.e., should still be derivable when we remove all mapping-relations from S to other concept schemes. 
 |-
 |'''Example'''
 |
 |-
 |'''Implementation'''
 | 
+Implementation in SPARQL: <br>
+<pre>
+ASK WHERE {
+    ?x skos:broaderTransitive ?y .
+    ?x skos:inScheme ?s .
+    ?y skos:inScheme ?s .
+    NOT EXISTS {
+        ?x :broaderTransitiveLocal ?y .
+    } .
+}
+</pre>
+Implementation in SPIN: <br>
+<pre>
+CONSTRUCT {
+    _:b0 a spin:ConstraintViolation .
+    _:b0 rdfs:comment "(CE) Model is not a conservative extension of its concepts chemes" .
+    _:b0 rdfs:label ?message .
+    _:b0 spin:violationRoot ?this .
+    _:b0 spin:violationPath skos:broaderTransitive .
+}
+WHERE {
+    ?this skos:broaderTransitive ?y .
+    ?this skos:inScheme ?s .
+    ?y skos:inScheme ?s .
+    ?this skos:prefLabel ?thisLabel .
+    ?y skos:prefLabel ?yLabel .
+    ?s skos:prefLabel ?sLabel .
+    NOT EXISTS {
+        ?this :broaderTransitiveLocal ?y .
+    } .
+    BIND (CONCAT("The SKOS model is not a conservative extension of concept scheme ", ?sLabel, ".
+    The broaderTransitive-relation from ", ?thisLabel, " to ", ?yLabel, " is not derivable from scheme ",
+    ?sLabel, " alone") AS ?message) .
+}
+</pre>
 1. Add a transitive property <code>broaderTransitiveLocal</code> <br>
 2. Add the following inference rules:  <br>
 <pre>
@@ -244,39 +279,5 @@ WHERE {
     ?y skos:broaderTransitive ?z .
 }
 </pre> <br>
-3. The conservative extension constraint can then be implemented in SPARQL as follows: <br>
-<pre>
-ASK WHERE {
-    ?x skos:broaderTransitive ?y .
-    ?x skos:inScheme ?s .
-    ?y skos:inScheme ?s .
-    NOT EXISTS {
-        ?x :broaderTransitiveLocal ?y .
-    } .
-}
-</pre> 
-Alternatively, the conservative extension constraint can be implemented in SPIN as follows: <br>
-<pre>
-CONSTRUCT {
-    _:b0 a spin:ConstraintViolation .
-    _:b0 rdfs:comment "(CE) Model is not a conservative extension of its concepts chemes" .
-    _:b0 rdfs:label ?message .
-    _:b0 spin:violationRoot ?this .
-    _:b0 spin:violationPath skos:broaderTransitive .
-}
-WHERE {
-    ?this skos:broaderTransitive ?y .
-    ?this skos:inScheme ?s .
-    ?y skos:inScheme ?s .
-    ?this skos:prefLabel ?thisLabel .
-    ?y skos:prefLabel ?yLabel .
-    ?s skos:prefLabel ?sLabel .
-    NOT EXISTS {
-        ?this :broaderTransitiveLocal ?y .
-    } .
-    BIND (CONCAT("The SKOS model is not a conservative extension of concept scheme ", ?sLabel, ".
-    The broaderTransitive-relation from ", ?thisLabel, " to ", ?yLabel, " is not derivable from scheme ",
-    ?sLabel, " alone") AS ?message) .
-}
-</pre>
+
 |}
