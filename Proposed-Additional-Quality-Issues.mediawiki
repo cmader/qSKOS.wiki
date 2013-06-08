@@ -274,10 +274,10 @@ WHERE {
     ?y skos:broaderTransitive ?z .
 }
 </pre> <br>
-The conservative extension constraint assumes that a concept belongs to at most one concept scheme, see quality issue "Unique Concept Scheme" below. For theoretical background, see "Semantics for mapping relations in SKOS", Web Reasoning and Rule Systems 2013
+The conservative extension constraint assumes that a concept belongs to at most one concept scheme, see quality issue "Non-unique Concept Scheme" below. For theoretical background, see "Semantics for mapping relations in SKOS", Web Reasoning and Rule Systems 2013
 |}
 
-== Unique Concept Scheme ==
+== Non-unique Concept Scheme ==
 
 {|
 |'''Description'''
