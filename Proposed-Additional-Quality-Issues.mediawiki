@@ -139,8 +139,7 @@ WHERE {
 
 {|
 |'''Description'''
-|  skos:broadMatch should be used only to assert a direct (immediate)
-   hierarchical link between two concept schemes
+|  skos:broadMatch should be used only to assert a direct (immediate) <br> hierarchical link between two concept schemes
 |-
 |'''Example'''
 |
