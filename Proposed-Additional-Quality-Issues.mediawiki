@@ -239,8 +239,7 @@ WHERE {
     ?sLabel, " alone") AS ?message) .
 }
 </pre>
-1. Add a transitive property <code>broaderTransitiveLocal</code> <br>
-2. Add the following inference rules:  <br>
+The above implementations make use of the property <code>broaderTransitiveLocal</code> representing the transitive closure of local broader-links, i.e., broader-links between concepts from the same concept scheme. The semantics for <code>broaderTransitiveLocal</code> can be implemented with the following SPARQL inference rule:  <br>
 <pre>
 CONSTRUCT {
     ?x :broaderTransitiveLocal ?y .
@@ -251,6 +250,7 @@ WHERE {
     ?y skos:inScheme ?s .
 }
 </pre> <br>
+plus an inference rule saying that <code>broaderTransitiveLocal</code> is transitive. To increase the recall ("completeness") of the conservative extension constraint, add also the following SPARQL inference rules:
 <pre>
 CONSTRUCT {
     ?x :broaderTransitiveLocal ?y .
