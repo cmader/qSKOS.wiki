@@ -323,3 +323,15 @@ http://www.afp-ifm-thesaurus.net/t-pro/Motto prefLabel and hiddenLabel identical
 |'''Implementation'''
 |A SPARQL query collects all labels of all concepts, building an in-memory structure. This structure is then checked for disjoint entries.
 |}
+
+=== Mapping Relations Misuse ===
+{|
+|'''Description'''
+| According to the SKOS reference documentation, mapping relations (e.g., skos:broadMatch or skos:relatedMatch) should be asserted to concepts being members of different concept schemes. This check finds concepts that are related by a mapping property and are either members of the same concept scheme or members of no concept scheme at all.
+|-
+|'''Example'''
+|The concept labeled "jaguar" is member of concept scheme labeled "animals". Furthermore, the concept "cat" is member of the same concept scheme and "jaguar" is related to "cat" by skos:broadMatch. Thus, this relation can be considered a misuse of a mapping relation.
+|-
+|'''Implementation'''
+|
+|}
