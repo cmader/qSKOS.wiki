@@ -175,6 +175,18 @@ furthermore: http://dbpedia.org/resource/Category:Graphics_software broader http
 |A SPARQL query finds all top concepts (being defined by one of the properties skos:hasTopConcept or skos:topConceptOf) having associated a broader concept.
 |}
 
+=== Hierarchical Redundancy ===
+{|
+|'''Description'''
+|As stated in the SKOS reference document, skos:broader and skos:narrower are not transitive properties. However, they are subproperties of skos:broaderTransitive and skos:narrowerTransitive which enables inference of a "transitive closure". This, in fact, leaves it up to the user to interpret wheter a vocabulary's hierarchical structure is seen as transitive or not. In the former case, this check can be useful. It finds pairs of concepts (A,B) that are directly hierarchically related but there also exits an hierarchical path through a concept C that connects A and B.
+|-
+|'''Example'''
+|Concept A has a broader concept B. If a concept C exists, such that A broader B and B broader C, the hierarchical relation A broader B is considered redundant.
+|-
+|'''Implementation'''
+|These structures can be found by a single SPARQL query.
+|}
+
 == Linked Data Specific Issues ==
 
 When publishing Linked Data, it is important to respect the following "rules" (also see http://www.w3.org/DesignIssues/LinkedData.html):
