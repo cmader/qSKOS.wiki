@@ -21,7 +21,7 @@ owl:SymmetricProperty.
 
 {|
 |'''Description'''
-|Some concepts in a thesaurus are labeled in only one language, some in multiple languages. It may be desirable to have each concept labeled in each of the languages that also are used on the other concepts. So a quality issue might be the incompleteness of language coverage throughout all concepts. 
+|Some concepts in a thesaurus are labeled in only one language, some in multiple languages. It may be desirable to have each concept labeled in each of the languages that also are used on the other concepts. This is not always possible, but incompleteness of language coverage for some concepts can indicate shortcomings of the vocabulary.
 |-
 |'''Example'''
 |The MARC List for Countries (http://id.loc.gov/vocabulary/countries.html) defines french labels for some but not all labels.
