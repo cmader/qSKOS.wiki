@@ -30,6 +30,19 @@ owl:SymmetricProperty.
 |Iteration over all concepts in the vocabulary and creation of a global set of language tags appearing in the vocabulary. In a second iteration, each concept having a set of language tags that is not equal to the global language tag set is returned.
 |}
 
+=== No Common Language ===
+
+{|
+|'''Description'''
+|Checks if all concepts have at least one common language, i.e. they have assigned at least one literal in the same language.
+|-
+|'''Example'''
+|
+|-
+|'''Preliminary ideas on computation'''
+|
+|}
+
 === Undocumented Concepts ===
 
 {|
@@ -67,8 +80,22 @@ http://purl.org/collections/nl/am/t-6081 defines skos:altLabel "streekvervoer" a
 |
 |-
 |'''Preliminary ideas on computation'''
-|Not implemented yet. Create a SPARQL query, finding all statements involving (subproperties of) rdfs:label for all authoritative concepts. Those concepts having no such statements are returned.
+|
 |}
+
+=== Empty Labels ===
+
+{|
+|'''Description'''
+|Labels also need to contain textual information to be useful, thus we find all SKOS labels with length 0 (after removing whitespaces).
+|-
+|'''Example'''
+|
+|-
+|'''Preliminary ideas on computation'''
+|
+|}
+
 
 == Structural Issues ==
 
