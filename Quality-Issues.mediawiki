@@ -214,6 +214,17 @@ furthermore: http://dbpedia.org/resource/Category:Graphics_software broader http
 |These structures can be found by a single SPARQL query.
 |}
 
+=== Reflexive Relations ===
+{|
+|'''Description'''
+|Concepts related to themsevels.
+|-
+|'''Example'''
+|-
+|'''Implementation'''
+|These structures can be found by a single SPARQL query.
+|}
+
 == Linked Data Specific Issues ==
 
 When publishing Linked Data, it is important to respect the following "rules" (also see http://www.w3.org/DesignIssues/LinkedData.html):
