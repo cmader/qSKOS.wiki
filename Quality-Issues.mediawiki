@@ -169,7 +169,7 @@ furthermore: http://dbpedia.org/resource/Category:Graphics_software broader http
 === Unidirectionally Related Concepts ===
 {|
 |'''Description'''
-|Reciprocal relations (e.g., broader/narrower, related) should be included in the controlled vocabularies to, e.g., to achieve better search results using SPARQL in systems without reasoner support. 
+|Reciprocal relations (e.g., broader/narrower, related, hasTopConcept/topConceptOf) should be included in the controlled vocabularies to, e.g., to achieve better search results using SPARQL in systems without reasoner support. 
 |-
 |'''Example'''
 |
