@@ -96,6 +96,19 @@ http://purl.org/collections/nl/am/t-6081 defines skos:altLabel "streekvervoer" a
 |
 |}
 
+=== Ambiguous Notation References ===
+
+{|
+|'''Description'''
+|Concepts within the same concept scheme should not have identlical skos:notation literals.
+|-
+|'''Example'''
+|
+|-
+|'''Preliminary ideas on computation'''
+|
+|}
+
 
 == Structural Issues ==
 
