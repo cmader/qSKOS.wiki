@@ -92,7 +92,7 @@ http://purl.org/collections/nl/am/t-6081 defines skos:altLabel "streekvervoer" a
 |Newline characters that have been left over from automated vocabulary conversion or invalid user input.
 |-
 |'''Preliminary ideas on computation'''
-|A SPARQL query would be sufficient
+|A SPARQL query would be sufficient to find labels having characters that belong to the unicode general category "Zl", "Zp" and "C"
 |}
 
 === Empty Labels ===
