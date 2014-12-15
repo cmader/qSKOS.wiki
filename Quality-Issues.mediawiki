@@ -83,6 +83,18 @@ http://purl.org/collections/nl/am/t-6081 defines skos:altLabel "streekvervoer" a
 |
 |}
 
+=== Unprintable Characters in Labels ===
+{|
+|'''Description'''
+|pref/alt/hiddenlabels contain characters that are not alphanumeric characters or blanks.
+|-
+|'''Example'''
+|Newline characters that have been left over from automated vocabulary conversion or invalid user input.
+|-
+|'''Preliminary ideas on computation'''
+|A SPARQL query would be sufficient
+|}
+
 === Empty Labels ===
 
 {|
